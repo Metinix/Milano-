@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Milano & İsviçre 2027</title>
-  <meta name="theme-color" content="#0f1013" />
+  <meta name="theme-color" content="#0b0c0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Milano 2027" />
@@ -14,270 +14,183 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f5f3ee;
-      --card: #ffffff;
-      --primary: #1b365d;
-      --accent: #c85a32;
-      --green: #247a57;
-      --text: #1c211e;
-      --muted: #5a625e;
-      --border: #e0dbd0;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 70px; }
-    header {
-      background: linear-gradient(135deg, var(--primary), #2b5488);
-      color: #fff; padding: 18px 16px; padding-top: calc(18px + env(safe-area-inset-top)); position: sticky; top: 0; z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
-    }
-    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    h1 { margin: 0; font-size: 1.2rem; }
-    .subtitle { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
-    .edit-toggle {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5);
-      color: #fff; padding: 8px 12px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
-      white-space: nowrap; flex: none;
-    }
-    .edit-toggle.active { background: var(--accent); border-color: var(--accent); }
-    .edit-toggle:disabled { opacity: 0.5; cursor: default; }
-    .tabs {
-      display: flex; overflow-x: auto; gap: 8px; padding: 12px 16px;
-      background: #eae5da; border-bottom: 1px solid var(--border);
-    }
-    .tab-btn {
-      flex: 1; min-width: 105px; padding: 10px 10px; border: none; border-radius: 12px;
-      background: #fff; color: var(--text); font-weight: 700; font-size: 0.92rem; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
-    .sync { font-size: 0.8rem; color: var(--muted); margin: -4px 0 12px; }
-    .sync.warn { color: #9a3b1c; }
-    .hotel-banner {
-      background: #fff8eb; border: 1px solid #ebd5ad; border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 14px; font-size: 0.9rem; line-height: 1.45;
-    }
-    .note-banner {
-      background: #eef4fb; border: 1px solid #c9dcf2; border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 14px; font-size: 0.9rem; color: #1b365d;
-    }
-    .module-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .mod-btn {
-      padding: 8px 13px; border-radius: 20px; border: 2px solid var(--primary);
-      background: #fff; color: var(--primary); font-weight: 700; font-size: 0.88rem; cursor: pointer;
-    }
-    .mod-btn.active { background: var(--primary); color: #fff; }
-    .map-action {
-      display: block; width: 100%; text-align: center; background: var(--green);
-      color: #fff; border: none; padding: 14px; border-radius: 14px; text-decoration: none;
-      font-weight: 700; font-size: 1rem; margin-bottom: 16px; cursor: pointer;
-      box-shadow: 0 3px 8px rgba(36,122,87,0.25);
-    }
-    .stop-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 15px; margin-bottom: 12px; position: relative;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-    }
-    .stop-card.done { opacity: 0.55; background: #f9f9f7; }
-    .stop-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-    .chk { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
-    .stop-time {
-      background: #eef3f8; color: var(--primary);
-      font-weight: 700; font-size: 0.84rem; padding: 4px 10px; border-radius: 8px;
-    }
-    .stop-title { font-size: 1.1rem; font-weight: 800; margin: 4px 0 6px; }
-    .stop-desc { font-size: 0.96rem; line-height: 1.5; color: #2b322f; margin: 0 0 10px; }
-    .stop-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .badge { background: #f1eee7; color: var(--muted); padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; }
-    .pin-link {
-      background: #fff5f1; color: var(--accent); font-weight: 700; font-size: 0.88rem; text-decoration: none;
-      padding: 7px 12px; border: 1px solid var(--accent); border-radius: 10px; cursor: pointer;
-    }
-    .del-btn {
-      position: absolute; top: 12px; right: 12px; background: #d9383a; color: #fff;
-      border: none; border-radius: 50%; width: 28px; height: 28px; font-weight: bold; cursor: pointer;
-    }
-    .add-box {
-      background: #fff; border: 2px dashed var(--primary); border-radius: 16px;
-      padding: 16px; margin-top: 18px;
-    }
-    .add-box h3 { margin: 0 0 10px; font-size: 1rem; color: var(--primary); }
-    .add-box input, .add-box textarea {
-      width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 10px; font-size: 0.95rem;
-      background: #fff; color: var(--text);
-    }
-    .add-submit {
-      background: var(--primary); color: #fff; border: none; padding: 12px;
-      border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; font-size: 0.95rem;
-    }
-    .reset-link { display: block; margin: 24px auto 0; background: none; border: none; color: var(--muted); font-size: 0.82rem; cursor: pointer; text-decoration: underline; }
-    .day-sub { font-size: 0.95rem; font-weight: 800; color: var(--primary); margin: 0 0 10px; }
-    .dining { margin-top: 26px; }
-    .dining > h2 { font-size: 1.1rem; margin: 0 0 12px; color: var(--primary); }
-    .din-group { margin-bottom: 18px; }
-    .din-group h3 { font-size: 0.98rem; margin: 0 0 8px; }
-    .din-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
-    .din-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin-bottom: 4px; }
-    .din-name { font-weight: 800; font-size: 1rem; }
-    .tier { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: #e6f2ec; color: var(--green); white-space: nowrap; }
-    .tier.hi { background: #fbece5; color: var(--accent); }
-    .din-why { font-size: 0.92rem; line-height: 1.45; color: #2b322f; margin: 0 0 8px; }
-    .sos { background: #fff; border: 2px solid #d9383a; border-radius: 16px; padding: 12px; margin-bottom: 14px; }
-    .sos-btn { display: block; width: 100%; border: none; border-radius: 14px; padding: 16px; font-size: 1.15rem; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; margin-bottom: 8px; }
-    .sos-loc { background: #d9383a; color: #fff; font-size: 1.3rem; padding: 20px 16px; }
-    .sos-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .sos-call { background: var(--green); color: #fff; }
-    .sos-112 { background: #fff; color: #d9383a; border: 2px solid #d9383a; }
-    .sos-hotel { background: #fff8eb; color: var(--primary); border: 1px solid #ebd5ad; font-size: 1rem; }
-    .sos-msg { font-size: 0.9rem; color: var(--muted); margin: 4px 2px 0; min-height: 1em; }
-    .sos-set { display: block; margin: 4px auto 0; background: none; border: none; color: var(--muted); font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
-    .sos-setup p { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.45; }
-    .sos-setup input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 10px; margin-bottom: 8px; }
-    .hotel-card { position: fixed; inset: 0; background: #fff; color: #111; z-index: 300; display: flex; flex-direction: column; justify-content: center; padding: 28px; padding-top: calc(28px + env(safe-area-inset-top)); text-align: center; }
-    .hotel-card[hidden] { display: none; }
-    .hotel-card .it { font-size: 1.5rem; line-height: 1.35; margin: 0 0 18px; }
-    .hotel-card .addr { font-size: 2.1rem; font-weight: 800; line-height: 1.2; margin: 0 0 18px; color: var(--primary); }
-    .hotel-card .tr { font-size: 1rem; color: var(--muted); margin: 0 0 24px; }
-    .dlg-wrap { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200; }
-    .dlg-wrap[hidden] { display: none; }
-    .dlg { background: #fff; color: var(--text); border-radius: 16px; padding: 18px; max-width: 360px; width: 100%; box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
-    .dlg p { margin: 0 0 14px; line-height: 1.45; }
-    .dlg-btns { display: flex; gap: 8px; justify-content: flex-end; }
-    .dlg-btns button { padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--text); }
-    .dlg-btns .ok { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* ===== Dark theme: charcoal + parliament blue ===== */
-    :root {
       color-scheme: dark;
-      --bg: #0f1013; --card: #1a1c21; --card2: #22252b; --border: #2c3038;
-      --primary: #34498a; --primary-hi: #8ea2e8; --accent: #e0a458; --green: #2f9e6e;
-      --text: #f3f4f6; --muted: #a7acb6; --red: #e5484d;
+      --bg: #0b0c0f; --s1: #14161b; --s2: #1c1f26; --line: #262a33;
+      --text: #f4f5f7; --muted: #9aa0ab; --dim: #6b717c;
+      --blue: #3a4f9a; --blue-hi: #a3b4f2; --blue-soft: rgba(58,79,154,.22);
+      --red: #ef4444; --green: #34c37f; --gold: #e3b26b;
+      --tab-h: 68px;
     }
-    * { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); font-size: 17px; -webkit-font-smoothing: antialiased; }
-    header { background: rgba(15,16,19,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); box-shadow: none; }
-    h1 { font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; letter-spacing: 0.2px; }
-    .subtitle { color: var(--muted); opacity: 1; font-size: 0.9rem; }
-    .edit-toggle { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
-    .edit-toggle.active { background: var(--accent); border-color: var(--accent); color: #111; }
-    .tabs { background: var(--bg); border-bottom: 1px solid var(--border); scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; font-size: 0.95rem; transition: background .2s, color .2s; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 6px 18px rgba(52,73,138,0.45); }
-    .container > * { animation: fadeUp .25s ease both; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    .sync { color: var(--muted); }
-    .hotel-banner { background: var(--card); border: 1px solid var(--border); color: var(--text); }
-    .note-banner { background: rgba(52,73,138,0.18); border: 1px solid rgba(142,162,232,0.35); color: #dfe5fb; }
-    .day-sub { color: var(--primary-hi); font-size: 1rem; letter-spacing: 0.3px; }
-    .mod-btn { background: transparent; color: var(--primary-hi); border: 1.5px solid var(--primary); padding: 10px 15px; font-size: 0.92rem; }
-    .mod-btn.active { background: var(--primary); color: #fff; }
-    .map-action { background: var(--primary); box-shadow: 0 6px 18px rgba(52,73,138,0.4); border-radius: 16px; padding: 16px; font-size: 1.05rem; }
-    .stop-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
-    .stop-card.done { opacity: 0.45; background: var(--card); }
-    .chk { width: 26px; height: 26px; accent-color: var(--green); }
-    .stop-time { background: rgba(52,73,138,0.25); color: var(--primary-hi); font-size: 0.88rem; }
-    .stop-title { font-size: 1.2rem; font-weight: 700; color: #fff; }
-    .stop-desc { color: #d6d9df; font-size: 1rem; line-height: 1.55; }
-    .badge { background: var(--card2); color: var(--muted); }
-    .pin-link { background: transparent; color: var(--primary-hi); border: 1.5px solid var(--primary); padding: 9px 14px; border-radius: 12px; }
-    .del-btn { background: var(--red); }
-    .add-box { background: var(--card); border: 1.5px dashed var(--primary); }
-    .add-box h3 { color: var(--primary-hi); }
-    .add-box input, .add-box textarea, .sos-setup input { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
-    .add-submit { background: var(--primary); }
-    .reset-link { color: var(--muted); }
-    .dining > h2 { font-family: "Playfair Display", Georgia, serif; color: #fff; font-size: 1.35rem; }
-    .din-group h3 { color: var(--primary-hi); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
-    .din-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
-    .din-name { color: #fff; }
-    .din-why { color: #cfd3da; }
-    .tier { background: rgba(47,158,110,0.18); color: #5fd19f; }
-    .tier.hi { background: rgba(224,164,88,0.18); color: var(--accent); }
-    .sos { background: var(--card); border: 1.5px solid var(--red); border-radius: 20px; }
-    .sos-loc { background: var(--red); box-shadow: 0 8px 22px rgba(229,72,77,0.35); }
-    .sos-call { background: var(--green); }
-    .sos-112 { background: transparent; color: #ff8a8d; border: 2px solid var(--red); }
-    .sos-hotel { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
-    .sos-msg, .sos-set { color: var(--muted); }
-    .dlg { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .dlg-btns button { background: var(--card2); color: var(--text); border-color: var(--border); }
-    .dlg-btns .ok { background: var(--primary); border-color: var(--primary); }
-    /* hotel card stays white for taxi drivers in daylight */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); }
+    body { font: 400 17px/1.5 "Inter", -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 24px); }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    [hidden] { display: none !important; }
+
+    /* top */
+    .top { position: sticky; top: 0; z-index: 50; background: rgba(11,12,15,.82); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); padding: calc(14px + env(safe-area-inset-top)) 20px 12px; border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .top.scrolled { border-bottom-color: var(--line); }
+    .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--s1); display: grid; place-items: center; color: var(--text); }
+    .icon-btn.on { background: var(--gold); color: #111; border-color: var(--gold); }
+    .title { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.1; margin: 6px 0 2px; letter-spacing: -.3px; }
+    .title small { font-family: "Inter", sans-serif; font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+    .days { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+    .days::-webkit-scrollbar { display: none; }
+    .day { flex: 1; min-width: 64px; border: 1px solid var(--line); background: var(--s1); border-radius: 16px; padding: 8px 6px; text-align: center; transition: all .2s; }
+    .day b { display: block; font-size: 20px; font-weight: 600; line-height: 1.2; }
+    .day span { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .day.on { background: var(--blue); border-color: var(--blue); box-shadow: 0 8px 24px rgba(58,79,154,.45); }
+    .day.on span { color: #dfe5ff; }
+
+    main { max-width: 640px; margin: 0 auto; padding: 18px 20px 0; }
+    .view { animation: in .28s ease both; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .lead { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+    .info { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: #cdd2dc; background: var(--s1); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; line-height: 1.45; }
+    .info svg { color: var(--blue-hi); margin-top: 1px; }
+    details.info { display: block; }
+    details.info summary { list-style: none; display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--text); cursor: pointer; }
+    details.info summary::-webkit-details-marker { display: none; }
+    details.info summary .chev { margin-left: auto; transition: transform .2s; color: var(--muted); }
+    details[open].info summary .chev { transform: rotate(180deg); }
+    details.info p { margin: 10px 0 0; }
+
+    .seg { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px -20px 4px; padding: 0 20px; }
+    .seg::-webkit-scrollbar { display: none; }
+    .seg button { flex: none; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 9px 15px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+    .seg button.on { background: var(--text); color: #0b0c0f; border-color: var(--text); }
+
+    .route { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 16px 0 8px; padding: 15px; border-radius: 16px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 10px 28px rgba(58,79,154,.35); }
+
+    /* timeline */
+    .tl { position: relative; margin: 18px 0 0; padding: 0; list-style: none; }
+    .tl::before { content: ""; position: absolute; left: 61px; top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; }
+    .st { display: grid; grid-template-columns: 48px 28px 1fr; gap: 0 12px; padding: 6px 0 22px; position: relative; }
+    .st .tm { font-size: 14px; font-weight: 600; color: var(--blue-hi); padding-top: 3px; text-align: right; font-variant-numeric: tabular-nums; }
+    .dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); display: grid; place-items: center; padding: 0; position: relative; z-index: 1; color: transparent; transition: all .2s; }
+    .dot svg { width: 16px; height: 16px; stroke-width: 3; }
+    .st.done .dot { background: var(--green); border-color: var(--green); color: #0b0c0f; }
+    .body { min-width: 0; }
+    .row { display: flex; gap: 10px; align-items: flex-start; }
+    .st h3 { font-size: 17.5px; font-weight: 600; line-height: 1.35; margin: 2px 0 4px; flex: 1; }
+    .st.done h3 { text-decoration: line-through; color: var(--dim); }
+    .st.done .desc, .st.done .meta { opacity: .5; }
+    .desc { font-size: 15.5px; color: #c3c8d1; margin: 0 0 8px; }
+    .meta { font-size: 13.5px; color: var(--muted); }
+    .map-btn { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--blue-soft); color: var(--blue-hi); display: grid; place-items: center; text-decoration: none; }
+    .del { flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(239,68,68,.15); color: var(--red); border: none; display: grid; place-items: center; }
+
+    .add { background: var(--s1); border: 1px dashed var(--blue); border-radius: 18px; padding: 16px; margin-top: 8px; }
+    .add h4 { margin: 0 0 12px; font-size: 15px; color: var(--blue-hi); }
+    .add input, .add textarea, .field { width: 100%; background: var(--s2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; font-size: 16px; outline: none; }
+    .add input:focus, .add textarea:focus, .field:focus { border-color: var(--blue-hi); }
+    .btn { width: 100%; border: none; border-radius: 14px; padding: 14px; font-weight: 600; font-size: 16px; background: var(--blue); color: #fff; }
+    .link { display: block; margin: 26px auto 0; background: none; border: none; color: var(--dim); font-size: 13.5px; text-decoration: underline; }
+
+    /* food */
+    .grp { margin: 0 0 26px; }
+    .grp h2 { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+    .rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 6px; scrollbar-width: none; }
+    .rail::-webkit-scrollbar { display: none; }
+    .fc { flex: none; width: 82%; max-width: 320px; scroll-snap-align: start; background: var(--s1); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; }
+    .fc h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; line-height: 1.3; }
+    .tier { align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(52,195,127,.14); color: #6fe0a9; margin-bottom: 10px; }
+    .tier.hi { background: rgba(227,178,107,.15); color: var(--gold); }
+    .fc p { font-size: 15px; color: #c3c8d1; margin: 0 0 14px; flex: 1; }
+    .fc a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border-radius: 12px; background: var(--blue-soft); color: var(--blue-hi); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .empty { color: var(--muted); text-align: center; padding: 40px 10px; }
+
+    /* emergency */
+    .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
+    .sos-big svg { width: 44px; height: 44px; }
+    .sos-big small { font-size: 14px; font-weight: 500; opacity: .9; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .tile { border-radius: 22px; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; font-weight: 600; font-size: 17px; border: 1px solid var(--line); background: var(--s1); color: var(--text); text-align: left; }
+    .tile svg { width: 26px; height: 26px; }
+    .tile.call svg { color: var(--green); }
+    .tile.e112 svg { color: var(--red); }
+    .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; }
+    .tile.wide svg { color: var(--gold); }
+    .tile.wide span small { display: block; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .msg { font-size: 14.5px; color: var(--muted); text-align: center; min-height: 1.4em; margin: 12px 0 0; }
+    .setup { background: var(--s1); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+    .setup h3 { margin: 0 0 6px; font-size: 18px; }
+    .setup p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+
+    /* tab bar */
+    .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; justify-content: space-around; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(14,15,19,.86); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-top: 1px solid var(--line); }
+    .tabbar button { flex: 1; max-width: 120px; border: none; background: none; color: var(--dim); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; padding: 6px 0; border-radius: 14px; }
+    .tabbar button svg { width: 24px; height: 24px; }
+    .tabbar button.on { color: var(--text); }
+    .tabbar button.on svg { color: var(--blue-hi); }
+    .tabbar button.sos-tab svg { color: var(--red); }
+
+    /* overlays */
+    .hotel-card { position: fixed; inset: 0; background: #fff; color: #111; z-index: 300; display: flex; flex-direction: column; justify-content: center; padding: 28px; padding-top: calc(28px + env(safe-area-inset-top)); text-align: center; }
+    .hotel-card .it { font-size: 1.5rem; line-height: 1.35; margin: 0 0 18px; }
+    .hotel-card .addr { font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin: 0 0 18px; color: #1b2a5e; }
+    .hotel-card .tr { font-size: 1rem; color: #555; margin: 0 0 24px; }
+    .dlg-wrap { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200; }
+    .dlg { background: var(--s2); border: 1px solid var(--line); border-radius: 20px; padding: 20px; max-width: 360px; width: 100%; }
+    .dlg p { margin: 0 0 16px; }
+    .dlg-btns { display: flex; gap: 8px; justify-content: flex-end; }
+    .dlg-btns button { padding: 10px 16px; border-radius: 12px; font-weight: 600; border: 1px solid var(--line); background: var(--s1); }
+    .dlg-btns .ok { background: var(--blue); border-color: var(--blue); color: #fff; }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-top">
-    <div>
-      <h1>🇮🇹🇨🇭 Milano & İsviçre 2027</h1>
-      <div class="subtitle">1–4 Ocak • Enterprise Hotel</div>
-    </div>
-    <button id="editBtn" class="edit-toggle" type="button">✏️ Ekle / Sil</button>
-  </div>
+<header class="top" id="top">
+  <div class="eyebrow"><span>Milano & İsviçre · 2027</span><button id="editBtn" class="icon-btn" type="button" aria-label="Düzenle"></button></div>
+  <div class="title" id="title"></div>
+  <div class="days" id="days"></div>
 </header>
 
-<div class="tabs" id="dayTabs"></div>
-
-<div class="container">
-  <div id="sos" class="sos">
+<main>
+  <section id="vPlan" class="view"></section>
+  <section id="vFood" class="view" hidden></section>
+  <section id="vSos" class="view" hidden>
     <div id="sosMain" hidden>
-      <button id="sosLoc" class="sos-btn sos-loc" type="button">📍 Konumumu Gönder</button>
-      <div class="sos-row">
-        <a id="sosCall" class="sos-btn sos-call" href="#">📞 Oğlumu Ara</a>
-        <a class="sos-btn sos-112" href="tel:112">🆘 112 Acil</a>
+      <button id="sosLoc" class="sos-big" type="button"><span data-i="pin"></span>Konumumu Gönder<small>WhatsApp ile haritada yerimi yollar</small></button>
+      <div class="tiles">
+        <a id="sosCall" class="tile call" href="#"><span data-i="phone"></span>Oğlumu Ara</a>
+        <a class="tile e112" href="tel:112"><span data-i="siren"></span>112 Acil</a>
+        <button id="sosHotel" class="tile wide" type="button"><span data-i="car"></span><span>Otele Dönüş Kartı<small>Taksi şoförüne gösterin</small></span></button>
       </div>
-      <button id="sosHotel" class="sos-btn sos-hotel" type="button">🚕 Otele Dönüş Kartı (taksi için)</button>
-      <p id="sosMsg" class="sos-msg" role="status"></p>
-      <button id="sosChange" class="sos-set" type="button">⚙️ Acil durum numarasını değiştir</button>
+      <p id="sosMsg" class="msg" role="status"></p>
+      <button id="sosChange" class="link" type="button">Acil durum numarasını değiştir</button>
     </div>
-    <form id="sosSetup" class="sos-setup" hidden>
-      <p><b>🆘 Acil durum butonları</b><br>Bu telefonda, konum ve arama butonlarının ulaşacağı numarayı bir kez yazın. Numara sadece bu telefonda saklanır.</p>
-      <input id="sosNum" type="tel" inputmode="tel" autocomplete="off" placeholder="+90 5xx xxx xx xx" />
-      <button class="add-submit" type="submit">Kaydet</button>
-      <button id="sosSkip" class="sos-set" type="button">Bu telefonda gerekmez, gizle</button>
+    <form id="sosSetup" class="setup" hidden>
+      <h3>Acil durum numarası</h3>
+      <p>Konum ve arama butonlarının ulaşacağı numarayı bir kez yazın. Numara sadece bu telefonda saklanır.</p>
+      <input id="sosNum" class="field" type="tel" inputmode="tel" autocomplete="off" placeholder="+90 5xx xxx xx xx" />
+      <button class="btn" type="submit">Kaydet</button>
+      <button id="sosSkip" class="link" type="button">Bu telefonda gerekmez</button>
     </form>
-    <button id="sosShow" class="sos-set" type="button" hidden>🆘 Acil durum butonlarını göster</button>
-  </div>
+    <div id="sosHidden" hidden>
+      <p class="empty">Acil durum butonları bu telefonda kapalı.</p>
+      <button id="sosShow" class="btn" type="button">Açmak için dokunun</button>
+    </div>
+  </section>
+</main>
 
-  <div id="sync" class="sync"></div>
-
-  <div class="hotel-banner">
-    <strong>🏨 Otelimiz: Enterprise Hotel</strong> (Corso Sempione 91)<br>
-    🚋 <b>1 No'lu Tramvay:</b> Arco della Pace, Castello, Brera, Duomo • <b>14 No'lu Tramvay:</b> Duomo, Navigli • 🚶 6 dk: <b>Domodossola İstasyonu</b> (M5 Metro & Como Treni)
-  </div>
-
-  <div id="daySub" class="day-sub"></div>
-  <div id="dayNote" class="note-banner" style="display:none;"></div>
-  <div id="dayNote2" class="note-banner" style="display:none;"></div>
-  <div class="module-bar" id="moduleBar"></div>
-  <a id="fullRouteBtn" class="map-action" target="_blank" rel="noopener" href="#">🗺️ Günün Tüm Rotasını Google Haritalar'da Aç</a>
-  <div id="stopsList"></div>
-
-  <div id="dining" class="dining"></div>
-
-  <form id="addForm" class="add-box" style="display:none;">
-    <h3>➕ Bu Güne Yeni Durak / Restoran Ekle</h3>
-    <input type="text" id="newTime" placeholder="Saat (Örn: 14:30)" />
-    <input type="text" id="newTitle" placeholder="Yer Adı (Örn: Uniqlo Milano)" />
-    <input type="text" id="newMapQuery" placeholder="Adres veya Harita Arama Adı (Örn: Via Cordusio 2, Milan)" />
-    <input type="text" id="newBadge" placeholder="Ulaşım / Fiyat Notu (Örn: 🚋 1 No'lu Tramvay • €15)" />
-    <textarea id="newDesc" rows="2" placeholder="Kısa not..."></textarea>
-    <button class="add-submit" type="submit">Listeye Ekle</button>
-  </form>
-
-  <button id="resetBtn" class="reset-link" type="button">Varsayılan plana geri dön</button>
-</div>
+<nav class="tabbar" id="tabbar">
+  <button type="button" data-v="Plan" class="on"><span data-i="calendar"></span>Plan</button>
+  <button type="button" data-v="Food"><span data-i="food"></span>Yemek</button>
+  <button type="button" data-v="Sos" class="sos-tab"><span data-i="siren"></span>Acil</button>
+</nav>
 
 <div id="hotelCard" class="hotel-card" hidden role="dialog" aria-modal="true">
   <p class="it">Per favore, mi porti a questo indirizzo:</p>
   <p class="addr">Enterprise Hotel<br>Corso Sempione 91<br>Milano</p>
   <p class="tr">Lütfen beni bu adrese götürün.</p>
-  <button id="hotelClose" class="add-submit" type="button">Kapat</button>
+  <button id="hotelClose" class="btn" type="button" style="background:#1b2a5e">Kapat</button>
 </div>
 
 <div id="dlgWrap" class="dlg-wrap" hidden>
@@ -291,7 +204,6 @@
 </div>
 
 <script>
-{
 const DEFAULT_DATA = [
   {
     day: "1. Gün • 1 Ocak",
@@ -486,34 +398,35 @@ const DAY_INFO = [
 const LS_KEY = "milano2027_v4";
 const MAPS = "https://www.google.com/maps";
 const $ = id => document.getElementById(id);
-const clone = o => JSON.parse(JSON.stringify(o));
+const clone = x => JSON.parse(JSON.stringify(x));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICONS = {
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  phone: '<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  siren: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14"/><path d="M12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7M2 12h1M21 12h1"/>',
+  car: '<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  food: '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4"/><path d="M17 21V3c-2 1-3 4-3 7h3"/>',
+  route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  bed: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+document.querySelectorAll("[data-i]").forEach(el => { el.outerHTML = ic(el.dataset.i); });
 
-// mode: "loading" (shared store not answered yet), "shared", "local" (this device only), "readonly"
-let mode = "loading";
-let db = null;
-let data = clone(DEFAULT_DATA);
-let activeDay = 0;
-let activeMod = 0;
-let editMode = false;
+let data, activeDay = 0, activeMod = 0, editMode = false, view = "Plan";
 
-function validDay(d) {
-  return d && Array.isArray(d.modules) && d.modules.length && d.modules.every(m => m && Array.isArray(m.stops));
-}
-
+function validDay(d) { return d && Array.isArray(d.modules) && d.modules.length && d.modules.every(m => m && Array.isArray(m.stops)); }
 function loadLocal() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(LS_KEY));
-    if (Array.isArray(raw) && raw.length === DEFAULT_DATA.length && raw.every(validDay)) return raw;
-  } catch (e) {}
+  try { const raw = JSON.parse(localStorage.getItem(LS_KEY)); if (Array.isArray(raw) && raw.length === DEFAULT_DATA.length && raw.every(validDay)) return raw; } catch (e) {}
   return clone(DEFAULT_DATA);
 }
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) {} }
 
-function saveLocal() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) {}
-}
-
-// ---- dialogs (alert/confirm are blocked in this frame) ----
 function ask(text, withCancel) {
   return new Promise(res => {
     $("dlgText").textContent = text;
@@ -522,68 +435,74 @@ function ask(text, withCancel) {
     const done = v => { $("dlgWrap").hidden = true; $("dlgOk").onclick = $("dlgCancel").onclick = null; res(v); };
     $("dlgOk").onclick = () => done(true);
     $("dlgCancel").onclick = () => done(false);
-    $("dlgOk").focus();
   });
 }
 
-// ---- shared saving: one write at a time per day document ----
-const chains = {};
-function persistDay(i) {
-  if (mode === "local") { saveLocal(); return; }
-  if (mode !== "shared") return;
-  const ref = db.doc("days/d" + i);
-  chains[i] = (chains[i] || Promise.resolve()).then(() => ref.set({ day: data[i] })).catch(e => {
-    if (e && e.code === "invalid_argument") {
-      setMode("readonly");
-    } else if (e && e.code === "quota_exceeded") {
-      setSync("⚠️ Kaydedilemedi: depolama alanı dolu.", true);
-    } else {
-      setSync("⚠️ Son değişiklik kaydedilemedi; bağlantıyı kontrol edip tekrar deneyin.", true);
-    }
-  });
-}
-
-function setSync(text, warn) {
-  const el = $("sync");
-  el.textContent = text;
-  el.classList.toggle("warn", !!warn);
-}
-
-function setMode(m) {
-  mode = m;
-  if (m === "shared") setSync("☁️ Ortak plan: işaretler ve eklenen duraklar ikinizde de aynı görünür.");
-  if (m === "local") setSync("📱 Ortak plana bağlanılamadı; değişiklikler yalnızca bu cihazda kaydediliyor.", true);
-  if (m === "readonly") {
-    setSync("👀 Bu planı görüntüleyebilirsiniz ama değişiklik yetkiniz yok.", true);
-    if (editMode) toggleEdit();
-  }
-  $("editBtn").disabled = !canWrite();
-  renderStops();
-}
-
-const canWrite = () => mode === "shared" || mode === "local";
-
-// ---- rendering ----
+// ---- helpers ----
+const pinUrl = q => MAPS + "/search/?api=1&query=" + encodeURIComponent(q);
 function routeUrl() {
   const stops = data[activeDay].modules[activeMod].stops;
   if (!stops.length) return MAPS;
-  const origin = encodeURIComponent("Enterprise Hotel, Corso Sempione 91, Milan");
-  const destination = encodeURIComponent(stops[stops.length - 1].query || stops[stops.length - 1].title);
-  const waypoints = stops.slice(0, -1).map(s => encodeURIComponent(s.query || s.title)).join("|");
-  return MAPS + "/dir/?api=1&origin=" + origin + "&destination=" + destination + (waypoints ? "&waypoints=" + waypoints : "") + "&travelmode=transit";
+  const qs = stops.map(s => s.query || s.title);
+  const last = qs.pop();
+  return MAPS + "/dir/?api=1&origin=" + encodeURIComponent("Enterprise Hotel, Corso Sempione 91, Milan") +
+    "&destination=" + encodeURIComponent(last) + (qs.length ? "&waypoints=" + qs.map(encodeURIComponent).join("|") : "") + "&travelmode=transit";
+}
+function dayParts(i) {
+  const sub = (DAY_INFO[i] && DAY_INFO[i].sub) || data[i].day;
+  const m = sub.match(/^(\d+)\s+Ocak\s+(\S+)\s*•\s*(.*)$/);
+  return m ? { num: m[1], wd: m[2], theme: m[3] } : { num: String(i + 1), wd: "", theme: sub };
 }
 
-function pinUrl(s) {
-  return MAPS + "/search/?api=1&query=" + encodeURIComponent(s.query || s.title);
+// ---- header ----
+function renderHeader() {
+  const p = dayParts(activeDay);
+  $("title").innerHTML = `${esc(p.num)} Ocak<small>${esc(p.wd)}</small>`;
+  $("days").innerHTML = data.map((_, i) => { const q = dayParts(i); return `<button type="button" class="day ${i === activeDay ? "on" : ""}" data-day="${i}"><b>${esc(q.num)}</b><span>${esc(q.wd.slice(0, 3))}</span></button>`; }).join("");
+  $("editBtn").innerHTML = ic(editMode ? "check" : "edit");
+  $("editBtn").classList.toggle("on", editMode);
+  $("editBtn").hidden = view !== "Plan";
 }
 
-function renderTabs() {
-  $("dayTabs").innerHTML = data.map((d, idx) =>
-    `<button type="button" class="tab-btn ${idx === activeDay ? "active" : ""}" data-day="${idx}">${esc(d.day)}</button>`
-  ).join("");
+// ---- plan ----
+function renderPlan() {
+  const d = data[activeDay], info = DAY_INFO[activeDay] || {}, p = dayParts(activeDay);
+  const mods = d.modules, stops = mods[activeMod].stops;
+  const notes = [d.note, info.note2].filter(Boolean).map(n => `<div class="info">${ic("info")}<span>${esc(n.replace(/^[^\p{L}\d]+/u, ""))}</span></div>`).join("");
+  $("vPlan").innerHTML = `
+    <p class="lead">${esc(p.theme)}</p>
+    ${activeDay === 0 ? `<details class="info"><summary>${ic("bed")}Otel & ulaşım<span class="chev">${ic("chev")}</span></summary>
+      <p><b>Enterprise Hotel</b>, Corso Sempione 91<br>1 No'lu Tramvay: Arco della Pace, Castello, Brera, Duomo<br>14 No'lu Tramvay: Duomo, Navigli<br>6 dk yürüme: Domodossola İstasyonu (M5 Metro & Como Treni)</p></details>` : ""}
+    ${notes}
+    ${mods.length > 1 ? `<div class="seg">${mods.map((m, i) => `<button type="button" class="${i === activeMod ? "on" : ""}" data-mod="${i}">${esc(m.name)}</button>`).join("")}</div>` : `<p class="lead" style="margin:16px 0 0;color:var(--text);font-weight:600">${esc(mods[0].name)}</p>`}
+    <a class="route" target="_blank" rel="noopener" href="${esc(routeUrl())}">${ic("route")}Günün rotasını haritada aç</a>
+    <ol class="tl">${stops.map((s, i) => `
+      <li class="st ${s.done ? "done" : ""}">
+        <div class="tm">${esc(s.time)}</div>
+        <button type="button" class="dot" data-chk="${i}" aria-label="Tamamlandı">${ic("check")}</button>
+        <div class="body">
+          <div class="row"><h3>${esc(s.title)}</h3>
+            ${editMode ? `<button type="button" class="del" data-del="${i}" aria-label="Sil">${ic("x")}</button>` : `<a class="map-btn" target="_blank" rel="noopener" href="${esc(pinUrl(s.query || s.title))}" aria-label="Haritada aç">${ic("pin")}</a>`}
+          </div>
+          ${s.desc ? `<p class="desc">${esc(s.desc)}</p>` : ""}
+          ${s.badge ? `<div class="meta">${esc(s.badge)}</div>` : ""}
+        </div>
+      </li>`).join("")}
+    </ol>
+    ${editMode ? `<form class="add" id="addForm">
+      <h4>Bu güne yeni durak ekle</h4>
+      <input id="newTime" placeholder="Saat (örn. 14:30)" />
+      <input id="newTitle" placeholder="Yer adı" />
+      <input id="newMapQuery" placeholder="Adres veya harita arama adı" />
+      <input id="newBadge" placeholder="Ulaşım / fiyat notu" />
+      <textarea id="newDesc" rows="2" placeholder="Kısa not"></textarea>
+      <button class="btn" type="submit">Ekle</button>
+    </form>
+    <button id="resetBtn" class="link" type="button">Varsayılan plana geri dön</button>` : ""}`;
 }
 
-function renderDining() {
+// ---- food ----
+function renderFood() {
   const info = DAY_INFO[activeDay] || { groups: [] };
   let groups = info.groups || [];
   if (info.lunchByTrip) {
@@ -591,207 +510,115 @@ function renderDining() {
     const key = Object.keys(info.lunchByTrip).find(k => m && new RegExp("\\b" + k + ":").test(m.name));
     if (key) groups = [info.lunchByTrip[key], ...groups];
   }
-  $("dining").innerHTML = groups.length ? `<h2>🍴 Yemek & Aperitivo Seçenekleri</h2>` + groups.map(g => `
-    <div class="din-group">
-      <h3>${esc(g.title)}</h3>
-      ${g.items.map(it => `
-        <div class="din-card">
-          <div class="din-head"><span class="din-name">${esc(it.n)}</span><span class="tier ${it.t.startsWith("[m/h") ? "hi" : ""}">${esc(it.t)}</span></div>
-          <p class="din-why">${esc(it.w)}</p>
-          <a class="pin-link" target="_blank" rel="noopener" href="${esc(MAPS + "/search/?api=1&query=" + encodeURIComponent(it.q))}">📍 Haritada Aç</a>
+  const clean = t => t.replace(/^[^\p{L}]+/u, "");
+  $("vFood").innerHTML = groups.length ? groups.map(g => `
+    <div class="grp"><h2>${esc(clean(g.title))}</h2>
+      <div class="rail">${g.items.map(it => `
+        <div class="fc"><h3>${esc(it.n)}</h3>
+          <span class="tier ${it.t.startsWith("[m/h") ? "hi" : ""}">${esc(it.t)}</span>
+          <p>${esc(it.w)}</p>
+          <a target="_blank" rel="noopener" href="${esc(pinUrl(it.q))}">${ic("pin")}Haritada aç</a>
         </div>`).join("")}
-    </div>`).join("") : "";
-}
-
-function renderModules() {
-  const info = DAY_INFO[activeDay] || {};
-  $("daySub").textContent = info.sub || "";
-  const n2 = $("dayNote2");
-  n2.style.display = info.note2 ? "block" : "none";
-  n2.textContent = info.note2 || "";
-  const noteEl = $("dayNote");
-  if (data[activeDay].note) {
-    noteEl.style.display = "block";
-    noteEl.textContent = data[activeDay].note;
-  } else {
-    noteEl.style.display = "none";
-  }
-  const mods = data[activeDay].modules;
-  $("moduleBar").innerHTML = mods.map((m, idx) =>
-    `<button type="button" class="mod-btn ${idx === activeMod ? "active" : ""}" data-mod="${idx}">${esc(m.name)}</button>`
-  ).join("");
-}
-
-function renderStops() {
-  const stops = data[activeDay].modules[activeMod].stops;
-  const off = canWrite() ? "" : "disabled";
-  $("stopsList").innerHTML = stops.map((s, i) => `
-    <div class="stop-card ${s.done ? "done" : ""}">
-      ${editMode ? `<button type="button" class="del-btn" data-del="${i}" aria-label="Sil">✕</button>` : ""}
-      <div class="stop-top">
-        <input type="checkbox" class="chk" data-chk="${i}" ${s.done ? "checked" : ""} ${off} aria-label="Tamamlandı" />
-        <span class="stop-time">${esc(s.time)}</span>
       </div>
-      <div class="stop-title">${esc(s.title)}</div>
-      ${s.desc ? `<p class="stop-desc">${esc(s.desc)}</p>` : ""}
-      <div class="stop-meta">
-        ${s.badge ? `<span class="badge">${esc(s.badge)}</span>` : "<span></span>"}
-        <a class="pin-link" target="_blank" rel="noopener" href="${esc(pinUrl(s))}">📍 Haritada Aç</a>
-      </div>
-    </div>
-  `).join("");
-  $("fullRouteBtn").href = routeUrl();
-  renderDining();
+    </div>`).join("") : `<p class="empty">Bu gün için yemek listesi yok.</p>`;
 }
 
-function renderAll() {
+function render() {
   if (activeDay >= data.length) activeDay = 0;
   if (activeMod >= data[activeDay].modules.length) activeMod = 0;
-  renderTabs();
-  renderModules();
-  renderStops();
+  renderHeader();
+  renderPlan();
+  renderFood();
+}
+
+function show(v) {
+  view = v;
+  ["Plan", "Food", "Sos"].forEach(k => { $("v" + k).hidden = k !== v; });
+  document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("days").hidden = v === "Sos";
+  $("title").hidden = v === "Sos";
+  if (v !== "Plan" && editMode) editMode = false;
+  renderHeader();
+  if (v === "Plan") renderPlan();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ---- actions ----
-function selectDay(idx) { activeDay = idx; activeMod = 0; renderAll(); }
-function selectMod(idx) { activeMod = idx; renderModules(); renderStops(); }
-
-function toggleEdit() {
-  if (!editMode && !canWrite()) return;
-  editMode = !editMode;
-  const btn = $("editBtn");
-  btn.classList.toggle("active", editMode);
-  btn.textContent = editMode ? "✅ Tamam" : "✏️ Ekle / Sil";
-  $("addForm").style.display = editMode ? "block" : "none";
-  renderStops();
-}
-
-function toggleDone(idx) {
-  if (!canWrite()) return;
-  const s = data[activeDay].modules[activeMod].stops[idx];
-  s.done = !s.done;
-  persistDay(activeDay);
-  renderStops();
-}
-
-async function deleteStop(idx) {
-  if (!canWrite()) return;
+function toggleDone(i) { const s = data[activeDay].modules[activeMod].stops[i]; s.done = !s.done; save(); renderPlan(); }
+async function deleteStop(i) {
   const stops = data[activeDay].modules[activeMod].stops;
-  if (stops.length <= 1) {
-    await ask("En az 1 durak kalmalıdır.", false);
-    return;
-  }
-  const day = activeDay, mod = activeMod, title = stops[idx].title;
-  if (!(await ask(`"${title}" silinsin mi?`, true))) return;
-  const list = data[day].modules[mod].stops;
-  const at = list.findIndex(s => s.title === title);
-  if (at < 0) return;
-  list.splice(at, 1);
-  persistDay(day);
-  renderStops();
+  if (stops.length <= 1) { await ask("En az 1 durak kalmalıdır.", false); return; }
+  if (!(await ask(`"${stops[i].title}" silinsin mi?`, true))) return;
+  stops.splice(i, 1); save(); renderPlan();
 }
-
 async function addStop(ev) {
   ev.preventDefault();
-  if (!canWrite()) return;
   const title = $("newTitle").value.trim();
-  if (!title) {
-    await ask("Lütfen en azından yer adını yazın.", false);
-    $("newTitle").focus();
-    return;
-  }
-  const stop = {
-    time: $("newTime").value.trim() || "--:--",
-    title,
+  if (!title) { await ask("Lütfen en azından yer adını yazın.", false); return; }
+  data[activeDay].modules[activeMod].stops.push({
+    time: $("newTime").value.trim() || "--:--", title,
     query: $("newMapQuery").value.trim() || title,
-    badge: $("newBadge").value.trim(),
-    desc: $("newDesc").value.trim(),
-    done: false
-  };
-  data[activeDay].modules[activeMod].stops.push(stop);
-  persistDay(activeDay);
-  ["newTime", "newTitle", "newMapQuery", "newBadge", "newDesc"].forEach(id => $(id).value = "");
-  renderStops();
+    badge: $("newBadge").value.trim(), desc: $("newDesc").value.trim(), done: false
+  });
+  save(); renderPlan();
 }
-
 async function resetData() {
-  if (!canWrite()) return;
   if (!(await ask("Tüm işaretler ve eklediğiniz/sildiğiniz duraklar silinip varsayılan plana dönülecek. Emin misiniz?", true))) return;
   data = clone(DEFAULT_DATA);
-  if (mode === "shared") {
-    data.forEach((_, i) => {
-      chains[i] = (chains[i] || Promise.resolve()).then(() => db.doc("days/d" + i).delete()).catch(() => {});
-    });
-  } else {
-    try { localStorage.removeItem(LS_KEY); } catch (e) {}
-  }
-  activeMod = 0;
-  renderAll();
+  try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  activeMod = 0; render();
 }
 
 // ---- events ----
-$("editBtn").addEventListener("click", toggleEdit);
-$("dayTabs").addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (b) selectDay(+b.dataset.day); });
-$("moduleBar").addEventListener("click", e => { const b = e.target.closest("[data-mod]"); if (b) selectMod(+b.dataset.mod); });
-$("stopsList").addEventListener("change", e => { const c = e.target.closest("[data-chk]"); if (c) toggleDone(+c.dataset.chk); });
-$("stopsList").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) deleteStop(+b.dataset.del); });
-$("addForm").addEventListener("submit", addStop);
-$("resetBtn").addEventListener("click", resetData);
+$("days").addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (!b) return; activeDay = +b.dataset.day; activeMod = 0; render(); });
+$("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) show(b.dataset.v); });
+$("editBtn").addEventListener("click", () => { editMode = !editMode; renderHeader(); renderPlan(); });
+$("vPlan").addEventListener("click", e => {
+  const m = e.target.closest("[data-mod]"); if (m) { activeMod = +m.dataset.mod; renderPlan(); renderFood(); return; }
+  const c = e.target.closest("[data-chk]"); if (c) { toggleDone(+c.dataset.chk); return; }
+  const d = e.target.closest("[data-del]"); if (d) { deleteStop(+d.dataset.del); return; }
+  if (e.target.id === "resetBtn") resetData();
+});
+$("vPlan").addEventListener("submit", e => { if (e.target.id === "addForm") addStop(e); });
+window.addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 4), { passive: true });
 
-$("editBtn").disabled = true;
-renderAll();
-
-// ---- this phone only (shared sync comes later) ----
 data = loadLocal();
-mode = "local";
-$("editBtn").disabled = false;
-setSync("");
-renderAll();
+render();
 
-// ---- emergency buttons (number stays on this phone only) ----
+// ---- emergency (number stays on this phone only) ----
 const NUM_KEY = "milano2027_sos_num", HIDE_KEY = "milano2027_sos_hide";
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
 const digits = n => String(n || "").replace(/[^\d]/g, "");
-
 function renderSos() {
   const num = lsGet(NUM_KEY), hide = lsGet(HIDE_KEY) === "1";
   $("sosMain").hidden = !num;
   $("sosSetup").hidden = !!num || hide;
-  $("sosShow").hidden = !(hide && !num);
+  $("sosHidden").hidden = !(hide && !num);
   if (num) $("sosCall").href = "tel:+" + digits(num);
 }
-
 $("sosSetup").addEventListener("submit", e => {
   e.preventDefault();
-  let raw = $("sosNum").value.trim();
+  const raw = $("sosNum").value.trim();
   let d = digits(raw);
-  if (raw.startsWith("0") && !raw.startsWith("00")) d = "90" + d.replace(/^0/, "");
   if (raw.startsWith("00")) d = d.replace(/^00/, "");
+  else if (raw.startsWith("0")) d = "90" + d.replace(/^0/, "");
   if (d.length < 10) { ask("Lütfen numarayı ülke koduyla yazın, örn: +90 5xx xxx xx xx", false); return; }
-  lsSet(NUM_KEY, "+" + d); lsSet(HIDE_KEY, null);
-  $("sosNum").value = "";
-  renderSos();
+  lsSet(NUM_KEY, "+" + d); lsSet(HIDE_KEY, null); $("sosNum").value = ""; renderSos();
 });
 $("sosSkip").addEventListener("click", () => { lsSet(HIDE_KEY, "1"); renderSos(); });
 $("sosShow").addEventListener("click", () => { lsSet(HIDE_KEY, null); renderSos(); });
-$("sosChange").addEventListener("click", async () => {
-  if (await ask("Kayıtlı acil durum numarası silinip yenisi istensin mi?", true)) { lsSet(NUM_KEY, null); renderSos(); }
-});
-
-function sendWhatsApp(text) {
-  location.href = "https://wa.me/" + digits(lsGet(NUM_KEY)) + "?text=" + encodeURIComponent(text);
-}
-
+$("sosChange").addEventListener("click", async () => { if (await ask("Kayıtlı acil durum numarası silinip yenisi istensin mi?", true)) { lsSet(NUM_KEY, null); renderSos(); } });
+const sendWhatsApp = text => { location.href = "https://wa.me/" + digits(lsGet(NUM_KEY)) + "?text=" + encodeURIComponent(text); };
 $("sosLoc").addEventListener("click", () => {
   const msg = $("sosMsg");
   if (!navigator.geolocation) { sendWhatsApp("Konumumu bulamadım, lütfen beni ara."); return; }
-  msg.textContent = "📡 Konum bulunuyor, lütfen bekleyin…";
+  msg.textContent = "Konum bulunuyor, lütfen bekleyin…";
   $("sosLoc").disabled = true;
   navigator.geolocation.getCurrentPosition(p => {
     $("sosLoc").disabled = false;
     const { latitude: la, longitude: lo, accuracy: acc } = p.coords;
-    msg.textContent = "✅ Konum bulundu. WhatsApp açılınca Gönder'e basın.";
+    msg.textContent = "Konum bulundu. WhatsApp açılınca Gönder'e basın.";
     sendWhatsApp("📍 Buradayım: https://maps.google.com/?q=" + la.toFixed(6) + "," + lo.toFixed(6) + " (yaklaşık " + Math.round(acc) + " m)");
   }, () => {
     $("sosLoc").disabled = false;
@@ -799,16 +626,11 @@ $("sosLoc").addEventListener("click", () => {
     sendWhatsApp("Konumumu bulamadım, lütfen beni ara.");
   }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
 });
-
 $("sosHotel").addEventListener("click", () => { $("hotelCard").hidden = false; });
 $("hotelClose").addEventListener("click", () => { $("hotelCard").hidden = true; });
 renderSos();
 
-// ---- offline support ----
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
-}
-}
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 </body>
 </html>
