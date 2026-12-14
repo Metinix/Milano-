@@ -140,6 +140,9 @@
     .sg div { flex: 1; font-size: 15px; } .sg small { display: block; color: var(--muted); font-size: 13px; }
     .sg button { border: none; border-radius: 10px; padding: 9px 12px; background: var(--green); color: #0b0c0f; font-weight: 700; font-size: 14px; }
     .done-tag { font-size: 13.5px; color: var(--green); margin: 10px 0 0; }
+    #lLink { width: 100%; resize: none; font: inherit; }
+    .link-msg { font-size: 13.5px; color: var(--green); margin: -2px 0 10px; }
+    .link-msg.warn { color: var(--gold); }
     .osm { font-size: 11.5px; color: var(--dim); text-align: center; margin-top: 24px; }
     /* emergency */
     .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
@@ -200,6 +203,8 @@
         <button type="button" data-type="aperitivo">Aperitivo</button>
         <button type="button" data-type="gezi">Gezilecek yer</button>
       </div>
+      <textarea id="lLink" rows="2" placeholder="Google Maps linkini yapıştırın (isteğe bağlı)"></textarea>
+      <p id="lLinkMsg" class="link-msg" hidden></p>
       <input id="lName" placeholder="Yer adı (örn. Trattoria Milanese)" />
       <input id="lAddr" placeholder="Adres veya semt (isteğe bağlı)" />
       <input id="lNote" placeholder="Kısa not (isteğe bağlı)" />
@@ -737,7 +742,7 @@ function renderList() {
       <h3>${esc(it.name)}</h3>
       <p class="sub">${esc([it.addr, it.note].filter(Boolean).join(" · ") || " ")}</p>
       <div class="li-btns">
-        <a target="_blank" rel="noopener" href="${esc(pinUrl(it.name + (it.addr ? ", " + it.addr : ", Milano")))}">${ic("pin")}Google'da aç</a>
+        <a target="_blank" rel="noopener" href="${esc(it.link || pinUrl(it.name + (it.addr ? ", " + it.addr : ", Milano")))}">${ic("pin")}Google'da aç</a>
         <button type="button" data-lsug="${it.id}">${ic("spark")}Gün öner</button>
       </div>
       ${it.addedTo ? `<p class="done-tag">✓ ${esc(it.addedTo)} planına eklendi</p>` : ""}
@@ -783,8 +788,12 @@ $("listForm").addEventListener("submit", async e => {
   e.preventDefault();
   const name = $("lName").value.trim();
   if (!name) { await ask("Lütfen yer adını yazın.", false); return; }
-  list.unshift({ id: Date.now().toString(36), type: pickType, name, addr: $("lAddr").value.trim(), note: $("lNote").value.trim() });
-  saveList(); ["lName", "lAddr", "lNote"].forEach(k => $(k).value = "");
+  const it = { id: Date.now().toString(36), type: pickType, name, addr: $("lAddr").value.trim(), note: $("lNote").value.trim() };
+  if (linkInfo.link) it.link = linkInfo.link;
+  if (linkInfo.pos) it.pos = linkInfo.pos;
+  list.unshift(it);
+  saveList(); ["lLink", "lName", "lAddr", "lNote"].forEach(k => $(k).value = "");
+  linkInfo = {}; $("lLinkMsg").hidden = true;
   $("listForm").hidden = true; $("listAddBtn").hidden = false; renderList();
 });
 $("listItems").addEventListener("click", async e => {
@@ -794,6 +803,55 @@ $("listItems").addEventListener("click", async e => {
   if (d) { const it = list.find(x => x.id === d.dataset.ldel); if (it && await ask(`"${it.name}" listeden silinsin mi?`, true)) { list = list.filter(x => x !== it); saveList(); renderList(); } }
 });
 renderList();
+
+// ---- paste a Google Maps link: read the name and spot from it ----
+let linkInfo = {};
+function readLink(text) {
+  const info = {};
+  const m = text.match(/https?:\/\/[^\s"'<>]+/i);
+  if (!m) return info;
+  let url;
+  try { url = new URL(m[0]); } catch (e) { return info; }
+  const host = url.hostname.replace(/^www\./, "");
+  const google = /(^|\.)google\.[a-z.]+$/.test(host) || host === "maps.app.goo.gl" || host === "goo.gl";
+  if (!google || url.protocol !== "https:") return info;
+  info.link = url.href;
+  // text pasted around the link (Android sometimes copies the name and address too)
+  const lines = text.replace(m[0], "\n").split(/\n/).map(l => l.trim()).filter(Boolean);
+  if (lines[0]) info.name = lines[0];
+  if (lines[1]) info.addr = lines[1];
+  // long links: /maps/place/<name>/@lat,lon ... !3d<lat>!4d<lon>
+  const pm = url.pathname.match(/\/maps\/place\/([^/]+)/);
+  if (pm && !info.name) {
+    let seg = pm[1].replace(/\+/g, " ");
+    try { seg = decodeURIComponent(seg); } catch (e) {}
+    const parts = seg.split(",").map(x => x.trim());
+    info.name = parts[0];
+    if (!info.addr && parts.length > 1) info.addr = parts.slice(1).join(", ");
+  }
+  const full = url.href;
+  const d = full.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || full.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  const q = url.searchParams.get("query") || url.searchParams.get("q") || "";
+  const qc = q.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);
+  if (d) info.pos = [+d[1], +d[2]];
+  else if (qc) info.pos = [+qc[1], +qc[2]];
+  else if (q && !info.name) info.name = q;
+  return info;
+}
+$("lLink").addEventListener("input", () => {
+  const t = $("lLink").value.trim(), msg = $("lLinkMsg");
+  linkInfo = t ? readLink(t) : {};
+  if (!t) { msg.hidden = true; return; }
+  if (!linkInfo.link) { msg.textContent = "Bu bir Google Maps linki gibi görünmüyor."; msg.className = "link-msg warn"; msg.hidden = false; return; }
+  if (linkInfo.name && !$("lName").value.trim()) $("lName").value = linkInfo.name;
+  if (linkInfo.addr && !$("lAddr").value.trim()) $("lAddr").value = linkInfo.addr;
+  const got = [];
+  if (linkInfo.name) got.push("ad");
+  if (linkInfo.pos) got.push("konum");
+  msg.textContent = got.length ? "✓ Linkten " + got.join(" ve ") + " alındı." + (linkInfo.name ? "" : " Yer adını yazın.")
+    : "✓ Link kaydedilecek. Yer adını aşağıya yazın.";
+  msg.className = "link-msg"; msg.hidden = false;
+});
 
 // ---- emergency (number stays on this phone only) ----
 const NUM_KEY = "milano2027_sos_num", HIDE_KEY = "milano2027_sos_hide";
