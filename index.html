@@ -119,6 +119,28 @@
     .st.added .body { background: var(--s2); border: 1px solid #343944; border-radius: 14px; padding: 10px 12px; margin-top: -4px; }
     .st.added .dot { border-style: dashed; border-color: #5b616d; }
     .added-tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .4px; color: #b9bec8; background: #2c3039; border-radius: 6px; padding: 2px 7px; margin-bottom: 4px; }
+    .tabbar button { max-width: 96px; }
+    .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .types button { border: 1px solid var(--line); background: var(--s2); color: var(--muted); border-radius: 12px; padding: 10px; font-weight: 600; font-size: 14.5px; }
+    .types button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .li { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-top: 12px; }
+    .li-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-hi); }
+    .li-x { margin-left: auto; width: 32px; height: 32px; border-radius: 10px; border: none; background: rgba(239,68,68,.12); color: var(--red); display: grid; place-items: center; }
+    .li-x svg { width: 16px; height: 16px; }
+    .li h3 { font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
+    .li .sub { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+    .li-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .li-btns a, .li-btns button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 8px; border-radius: 12px; font-weight: 600; font-size: 14.5px; text-decoration: none; border: none; }
+    .li-btns a { background: var(--s2); color: var(--text); }
+    .li-btns button { background: var(--blue); color: #fff; }
+    .sugg { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .sugg p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .sg { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--s2); margin-bottom: 8px; }
+    .sg div { flex: 1; font-size: 15px; } .sg small { display: block; color: var(--muted); font-size: 13px; }
+    .sg button { border: none; border-radius: 10px; padding: 9px 12px; background: var(--green); color: #0b0c0f; font-weight: 700; font-size: 14px; }
+    .done-tag { font-size: 13.5px; color: var(--green); margin: 10px 0 0; }
+    .osm { font-size: 11.5px; color: var(--dim); text-align: center; margin-top: 24px; }
     /* emergency */
     .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
     .sos-big svg { width: 44px; height: 44px; }
@@ -167,6 +189,26 @@
 <main>
   <section id="vPlan" class="view"></section>
   <section id="vFood" class="view" hidden></section>
+  <section id="vList" class="view" hidden>
+    <p class="lead">Gitmek istediğiniz yerleri buraya kaydedin. "Gün öner" en yakın günü bulur.</p>
+    <button id="listAddBtn" class="add-btn" type="button"><span data-i="plus"></span>Yer ekle</button>
+    <form id="listForm" class="add" hidden>
+      <h4>Listeye yer ekle</h4>
+      <div class="types" id="typePick">
+        <button type="button" data-type="ogle" class="on">Öğle</button>
+        <button type="button" data-type="aksam">Akşam</button>
+        <button type="button" data-type="aperitivo">Aperitivo</button>
+        <button type="button" data-type="gezi">Gezilecek yer</button>
+      </div>
+      <input id="lName" placeholder="Yer adı (örn. Trattoria Milanese)" />
+      <input id="lAddr" placeholder="Adres veya semt (isteğe bağlı)" />
+      <input id="lNote" placeholder="Kısa not (isteğe bağlı)" />
+      <button class="btn" type="submit">Kaydet</button>
+      <button id="listCancel" class="link" type="button">Vazgeç</button>
+    </form>
+    <div id="listItems"></div>
+    <p class="osm">Konum araması: © OpenStreetMap katkıcıları</p>
+  </section>
   <section id="vSos" class="view" hidden>
     <div id="sosMain" hidden>
       <button id="sosLoc" class="sos-big" type="button"><span data-i="pin"></span>Konumumu Gönder<small>WhatsApp ile haritada yerimi yollar</small></button>
@@ -195,6 +237,7 @@
 <nav class="tabbar" id="tabbar">
   <button type="button" data-v="Plan" class="on"><span data-i="calendar"></span>Plan</button>
   <button type="button" data-v="Food"><span data-i="food"></span>Yemek</button>
+  <button type="button" data-v="List"><span data-i="bookmark"></span>Listem</button>
   <button type="button" data-v="Sos" class="sos-tab"><span data-i="siren"></span>Acil</button>
 </nav>
 
@@ -424,6 +467,9 @@ const ICONS = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4V3z"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
   bed: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',
   chev: '<path d="M6 9l6 6 6-6"/>'
 };
@@ -564,10 +610,10 @@ function render() {
 
 function show(v) {
   view = v;
-  ["Plan", "Food", "Sos"].forEach(k => { $("v" + k).hidden = k !== v; });
+  ["Plan", "Food", "List", "Sos"].forEach(k => { $("v" + k).hidden = k !== v; });
   document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
-  $("days").hidden = v === "Sos";
-  $("title").hidden = v === "Sos";
+  $("days").hidden = v === "Sos" || v === "List";
+  $("title").hidden = v === "Sos" || v === "List";
   if (v !== "Plan" && editMode) editMode = false;
   renderHeader();
   if (v === "Plan") renderPlan();
@@ -616,6 +662,138 @@ window.addEventListener("scroll", () => $("top").classList.toggle("scrolled", sc
 
 data = loadLocal();
 render();
+
+// ===== Listem: saved places + day suggestion =====
+const LIST_KEY = "milano2027_list";
+const TYPE_LABEL = { ogle: "Öğle", aksam: "Akşam", aperitivo: "Aperitivo", gezi: "Gezilecek yer" };
+const TYPE_TIME = { ogle: "13:00", aksam: "19:30", aperitivo: "18:00", gezi: "--:--" };
+// Rough centre points of each day's route (well-known landmarks), used only to rank days by distance.
+const P = {
+  hotel: [45.4815, 9.1640], citylife: [45.4780, 9.1560], arco: [45.4756, 9.1724], procaccini: [45.4840, 9.1630],
+  duomo: [45.4641, 9.1919], bergamini: [45.4595, 9.1945], brera: [45.4719, 9.1880], cordusio: [45.4655, 9.1863],
+  vittorio: [45.4655, 9.1945], navigli: [45.4520, 9.1730], magolfa: [45.4510, 9.1740], castello: [45.4705, 9.1793],
+  cadorna: [45.4680, 9.1760], sarpi: [45.4800, 9.1770],
+  lugano: [46.0037, 8.9511], bellinzona: [46.1946, 9.0244], como: [45.8081, 9.0852], stresa: [45.8840, 8.5320], torino: [45.0703, 7.6869]
+};
+const D3_CITY = { A: "lugano", B: "bellinzona", C: "como", D: "stresa", E: "torino" };
+const D3_TRIP = { A: "Lugano", B: "Bellinzona", C: "Como", D: "Stresa", E: "Torino" };
+// options: which day/route a place type can go to, and the points near it
+function dayOptions(type) {
+  const opts = [];
+  const milano1 = ["hotel", "citylife", "arco", "procaccini", "duomo", "bergamini"];
+  const milano2 = ["brera", "cordusio", "vittorio", "navigli", "magolfa"];
+  const evening3 = ["sarpi", "hotel", "brera", "arco"];
+  opts.push({ day: 0, mod: 0, pts: milano1, label: "" });
+  opts.push({ day: 1, mod: 0, pts: milano2, label: "" });
+  data[2].modules.forEach((m, i) => {
+    const k = (m.name.match(/\b([A-E]):/) || [])[1];
+    if (!k) return;
+    if (type === "ogle" || type === "gezi") opts.push({ day: 2, mod: i, pts: [D3_CITY[k]], label: D3_TRIP[k] + " gezisi" });
+  });
+  if (type === "aksam" || type === "aperitivo") opts.push({ day: 2, mod: -1, pts: evening3, label: "akşam Milano'da" });
+  if (type === "gezi") opts.push({ day: 3, mod: 0, pts: ["hotel", "castello", "cadorna"], label: "" });
+  return opts;
+}
+const rad = x => x * Math.PI / 180;
+function km(a, b) {
+  const dLa = rad(b[0] - a[0]), dLo = rad(b[1] - a[1]);
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLo / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+const fmtDist = d => d < 1 ? Math.round(d * 1000 / 50) * 50 + " m" : (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km";
+
+let list = [];
+try { list = JSON.parse(localStorage.getItem(LIST_KEY)) || []; } catch (e) { list = []; }
+const saveList = () => { try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {} };
+let pickType = "ogle";
+const openSugg = {};
+
+async function geocode(item) {
+  const q = item.addr ? item.name + ", " + item.addr : item.name + ", Milano";
+  const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=tr&q=" + encodeURIComponent(q);
+  const res = await fetch(url, { headers: { "Accept": "application/json" } });
+  const j = await res.json();
+  if (!j.length && item.addr) {
+    const r2 = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(item.addr));
+    const j2 = await r2.json(); if (j2.length) return [+j2[0].lat, +j2[0].lon];
+  }
+  return j.length ? [+j[0].lat, +j[0].lon] : null;
+}
+
+function suggestions(item) {
+  return dayOptions(item.type).map(o => {
+    const dist = Math.min(...o.pts.map(k => km(item.pos, P[k])));
+    const p = dayParts(o.day);
+    return { ...o, dist, title: `${p.num} Ocak ${p.wd}` + (o.label ? " · " + o.label : "") };
+  }).sort((a, b) => a.dist - b.dist).slice(0, 3);
+}
+
+function renderList() {
+  $("listItems").innerHTML = list.length ? list.map(it => {
+    const sug = openSugg[it.id];
+    return `<div class="li">
+      <div class="li-top"><span class="chip">${esc(TYPE_LABEL[it.type])}</span>
+        <button type="button" class="li-x" data-ldel="${it.id}" aria-label="Sil">${ic("x")}</button></div>
+      <h3>${esc(it.name)}</h3>
+      <p class="sub">${esc([it.addr, it.note].filter(Boolean).join(" · ") || " ")}</p>
+      <div class="li-btns">
+        <a target="_blank" rel="noopener" href="${esc(pinUrl(it.name + (it.addr ? ", " + it.addr : ", Milano")))}">${ic("pin")}Google'da aç</a>
+        <button type="button" data-lsug="${it.id}">${ic("spark")}Gün öner</button>
+      </div>
+      ${it.addedTo ? `<p class="done-tag">✓ ${esc(it.addedTo)} planına eklendi</p>` : ""}
+      ${sug ? `<div class="sugg">${sug.msg ? `<p>${esc(sug.msg)}</p>` : `<p>En yakın günler:</p>` + sug.items.map((g, i) => `
+        <div class="sg"><div>${esc(g.title)}<small>Güzergâha yaklaşık ${esc(fmtDist(g.dist))}</small></div>
+        <button type="button" data-ladd="${it.id}" data-i2="${i}">Bu güne ekle</button></div>`).join("")}</div>` : ""}
+    </div>`;
+  }).join("") : `<p class="empty">Henüz kayıtlı yer yok.</p>`;
+}
+
+async function suggest(id) {
+  const it = list.find(x => x.id === id); if (!it) return;
+  if (!it.pos) {
+    openSugg[id] = { msg: "Yer haritada aranıyor…" }; renderList();
+    try { it.pos = await geocode(it); } catch (e) { it.pos = null; }
+    if (!it.pos) { openSugg[id] = { msg: "Bu yeri haritada bulamadım. Adres ekleyip tekrar deneyin ya da Plan sekmesinden elle ekleyin." }; renderList(); return; }
+    saveList();
+  }
+  openSugg[id] = { items: suggestions(it) }; renderList();
+}
+
+function addToDay(id, i) {
+  const it = list.find(x => x.id === id), g = openSugg[id] && openSugg[id].items[i];
+  if (!it || !g) return;
+  const mod = g.mod >= 0 ? g.mod : activeDayModFor(g.day);
+  const stops = data[g.day].modules[mod].stops;
+  const stop = { time: TYPE_TIME[it.type], title: TYPE_LABEL[it.type] + ": " + it.name, query: it.name + (it.addr ? ", " + it.addr : ", Milano"),
+    badge: "", desc: it.note || "", done: false, added: true };
+  const at = stops.findIndex(s => /^\d/.test(s.time) && /^\d/.test(stop.time) && s.time > stop.time);
+  at < 0 ? stops.push(stop) : stops.splice(at, 0, stop);
+  save();
+  it.addedTo = g.title; saveList(); delete openSugg[id]; renderList();
+  if (activeDay === g.day) renderPlan();
+}
+// day 3 evening: put it into whichever trip is selected on the Plan tab for that day
+const activeDayModFor = day => (day === activeDay ? activeMod : 0);
+
+$("listAddBtn").addEventListener("click", () => { $("listForm").hidden = false; $("listAddBtn").hidden = true; $("lName").focus(); });
+$("listCancel").addEventListener("click", () => { $("listForm").hidden = true; $("listAddBtn").hidden = false; });
+$("typePick").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; pickType = b.dataset.type;
+  document.querySelectorAll("#typePick button").forEach(x => x.classList.toggle("on", x === b)); });
+$("listForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("lName").value.trim();
+  if (!name) { await ask("Lütfen yer adını yazın.", false); return; }
+  list.unshift({ id: Date.now().toString(36), type: pickType, name, addr: $("lAddr").value.trim(), note: $("lNote").value.trim() });
+  saveList(); ["lName", "lAddr", "lNote"].forEach(k => $(k).value = "");
+  $("listForm").hidden = true; $("listAddBtn").hidden = false; renderList();
+});
+$("listItems").addEventListener("click", async e => {
+  const s = e.target.closest("[data-lsug]"); if (s) { suggest(s.dataset.lsug); return; }
+  const a = e.target.closest("[data-ladd]"); if (a) { addToDay(a.dataset.ladd, +a.dataset.i2); return; }
+  const d = e.target.closest("[data-ldel]");
+  if (d) { const it = list.find(x => x.id === d.dataset.ldel); if (it && await ask(`"${it.name}" listeden silinsin mi?`, true)) { list = list.filter(x => x !== it); saveList(); renderList(); } }
+});
+renderList();
 
 // ---- emergency (number stays on this phone only) ----
 const NUM_KEY = "milano2027_sos_num", HIDE_KEY = "milano2027_sos_hide";
