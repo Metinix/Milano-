@@ -1,4 +1,4 @@
-const CACHE = "milano2027-v3";
+const CACHE = "milano2027-v4";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return;
   if (req.mode === "navigate") {
     // newest version first, saved copy when offline
-    e.respondWith(fetch(req).then(res => {
+    e.respondWith(fetch(req, { cache: "no-store" }).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
     }).catch(() => caches.match(req).then(hit => hit || caches.match("index.html"))));
     return;
