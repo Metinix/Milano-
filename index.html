@@ -114,6 +114,8 @@
     .menu-link svg { width: 17px; height: 17px; }
     .plan-food { margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--line); }
     .sec { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 24px; margin: 0 0 18px; }
+    .add-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 8px; padding: 14px; border-radius: 16px; border: 1.5px dashed var(--blue); background: transparent; color: var(--blue-hi); font-weight: 600; font-size: 16px; }
+    .hint { font-size: 13.5px; color: var(--muted); margin: -4px 0 12px; }
     /* emergency */
     .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
     .sos-big svg { width: 44px; height: 44px; }
@@ -499,9 +501,8 @@ function renderPlan() {
         </div>
       </li>`).join("")}
     </ol>
-    ${(() => { const h = foodHtml(); return h ? `<div class="plan-food"><h2 class="sec">Bu günün yemek & aperitivo seçenekleri</h2>${h}</div>` : ""; })()}
     ${editMode ? `<form class="add" id="addForm">
-      <h4>Bu güne yeni durak ekle</h4>
+      <h4>Bu güne yeni yer ekle</h4><p class="hint">Silmek için durakların yanındaki ✕ işaretine dokunun. Bitince sağ üstteki ✓ ile kapatın.</p>
       <input id="newTime" placeholder="Saat (örn. 14:30)" />
       <input id="newTitle" placeholder="Yer adı" />
       <input id="newMapQuery" placeholder="Adres veya harita arama adı" />
@@ -509,7 +510,9 @@ function renderPlan() {
       <textarea id="newDesc" rows="2" placeholder="Kısa not"></textarea>
       <button class="btn" type="submit">Ekle</button>
     </form>
-    <button id="resetBtn" class="link" type="button">Varsayılan plana geri dön</button>` : ""}`;
+    <button id="resetBtn" class="link" type="button">Varsayılan plana geri dön</button>`
+    : `<button id="addBtn" class="add-btn" type="button">${ic("edit")}Yer ekle / sil</button>`}
+    ${(() => { const h = foodHtml(); return h ? `<div class="plan-food"><h2 class="sec">Bu günün yemek & aperitivo seçenekleri</h2>${h}</div>` : ""; })()}`;
 }
 
 // ---- food ----
@@ -597,6 +600,7 @@ $("vPlan").addEventListener("click", e => {
   const c = e.target.closest("[data-chk]"); if (c) { toggleDone(+c.dataset.chk); return; }
   const d = e.target.closest("[data-del]"); if (d) { deleteStop(+d.dataset.del); return; }
   if (e.target.id === "resetBtn") resetData();
+  if (e.target.closest("#addBtn")) { editMode = true; renderHeader(); renderPlan(); const f = $("addForm"); if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); } }
 });
 $("vPlan").addEventListener("submit", e => { if (e.target.id === "addForm") addStop(e); });
 window.addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 4), { passive: true });
