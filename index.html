@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Milano & İsviçre 2027</title>
+  <title>Trip To Milano</title>
   <meta name="theme-color" content="#0b0c0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Milano 2027" />
+  <meta name="apple-mobile-web-app-title" content="Trip To Milano" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon-192.png" />
@@ -39,8 +39,9 @@
     .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
     .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--s1); display: grid; place-items: center; color: var(--text); }
     .icon-btn.on { background: var(--gold); color: #111; border-color: var(--gold); }
-    .title { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.1; margin: 6px 0 2px; letter-spacing: -.3px; }
-    .title small { font-family: "Inter", sans-serif; font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+    .brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin: 0; letter-spacing: -.3px; text-transform: none; color: var(--text); }
+    .title { font-size: 17px; font-weight: 600; line-height: 1.3; margin: 8px 0 0; color: var(--blue-hi); }
+    .title small { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 6px; }
     .days { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
     .days::-webkit-scrollbar { display: none; }
     .day { flex: 1; min-width: 64px; border: 1px solid var(--line); background: var(--s1); border-radius: 16px; padding: 8px 6px; text-align: center; transition: all .2s; }
@@ -153,7 +154,7 @@
 </head>
 <body>
 <header class="top" id="top">
-  <div class="eyebrow"><span>Milano & İsviçre · 2027</span><button id="editBtn" class="icon-btn" type="button" aria-label="Düzenle"></button></div>
+  <div class="eyebrow"><h1 class="brand">Trip To Milano</h1><button id="editBtn" class="icon-btn" type="button" aria-label="Düzenle"></button></div>
   <div class="title" id="title"></div>
   <div class="days" id="days"></div>
 </header>
