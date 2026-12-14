@@ -107,6 +107,10 @@
     .fc a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border-radius: 12px; background: var(--blue-soft); color: var(--blue-hi); text-decoration: none; font-weight: 600; font-size: 15px; }
     .empty { color: var(--muted); text-align: center; padding: 40px 10px; }
 
+    .fc-btns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+    .fc-btns a { padding: 11px 8px; font-size: 14.5px; }
+    .menu-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(227,178,107,.12); color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .menu-link svg { width: 17px; height: 17px; }
     /* emergency */
     .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
     .sos-big svg { width: 44px; height: 44px; }
@@ -439,6 +443,8 @@ function ask(text, withCancel) {
 }
 
 // ---- helpers ----
+const menuUrl = q => "https://www.google.com/search?q=" + encodeURIComponent(q + " menu");
+const FOOD_RE = /yemek|kahve|atıştırmalık|pastane|lokanta|politico/i;
 const pinUrl = q => MAPS + "/search/?api=1&query=" + encodeURIComponent(q);
 function routeUrl() {
   const stops = data[activeDay].modules[activeMod].stops;
@@ -486,6 +492,7 @@ function renderPlan() {
           </div>
           ${s.desc ? `<p class="desc">${esc(s.desc)}</p>` : ""}
           ${s.badge ? `<div class="meta">${esc(s.badge)}</div>` : ""}
+          ${FOOD_RE.test(s.title) ? `<a class="menu-link" target="_blank" rel="noopener" href="${esc(menuUrl(s.title.replace(/^[^:]*:\s*/, "") + ", " + (s.query || "")))}">${ic("food")}Menü & yorumlar</a>` : ""}
         </div>
       </li>`).join("")}
     </ol>
@@ -517,7 +524,10 @@ function renderFood() {
         <div class="fc"><h3>${esc(it.n)}</h3>
           <span class="tier ${it.t.startsWith("[m/h") ? "hi" : ""}">${esc(it.t)}</span>
           <p>${esc(it.w)}</p>
-          <a target="_blank" rel="noopener" href="${esc(pinUrl(it.q))}">${ic("pin")}Haritada aç</a>
+          <div class="fc-btns">
+            <a target="_blank" rel="noopener" href="${esc(pinUrl(it.q))}">${ic("pin")}Harita</a>
+            <a target="_blank" rel="noopener" href="${esc(menuUrl(it.q))}">${ic("food")}Menü & yorumlar</a>
+          </div>
         </div>`).join("")}
       </div>
     </div>`).join("") : `<p class="empty">Bu gün için yemek listesi yok.</p>`;
