@@ -444,7 +444,7 @@ function ask(text, withCancel) {
 
 // ---- helpers ----
 const menuUrl = q => "https://www.google.com/search?q=" + encodeURIComponent(q + " menu");
-const FOOD_RE = /yemek|kahve|atıştırmalık|pastane|lokanta|politico/i;
+const FOOD_RE = /yemek|yemeğ|kahve|atıştırmalık|pastane|lokanta|politico/i;
 const pinUrl = q => MAPS + "/search/?api=1&query=" + encodeURIComponent(q);
 function routeUrl() {
   const stops = data[activeDay].modules[activeMod].stops;
