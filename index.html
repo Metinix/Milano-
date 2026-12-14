@@ -116,6 +116,9 @@
     .sec { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 24px; margin: 0 0 18px; }
     .add-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 8px; padding: 14px; border-radius: 16px; border: 1.5px dashed var(--blue); background: transparent; color: var(--blue-hi); font-weight: 600; font-size: 16px; }
     .hint { font-size: 13.5px; color: var(--muted); margin: -4px 0 12px; }
+    .st.added .body { background: var(--s2); border: 1px solid #343944; border-radius: 14px; padding: 10px 12px; margin-top: -4px; }
+    .st.added .dot { border-style: dashed; border-color: #5b616d; }
+    .added-tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .4px; color: #b9bec8; background: #2c3039; border-radius: 6px; padding: 2px 7px; margin-bottom: 4px; }
     /* emergency */
     .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
     .sos-big svg { width: 44px; height: 44px; }
@@ -475,6 +478,12 @@ function renderHeader() {
   $("editBtn").hidden = view !== "Plan";
 }
 
+// stops the user added (flag, or not in the original plan for that day/route)
+function isAdded(s) {
+  if (s.added) return true;
+  const mod = (DEFAULT_DATA[activeDay] && DEFAULT_DATA[activeDay].modules[activeMod]) || { stops: [] };
+  return !mod.stops.some(d => d.title === s.title);
+}
 // ---- plan ----
 function renderPlan() {
   const d = data[activeDay], info = DAY_INFO[activeDay] || {}, p = dayParts(activeDay);
@@ -488,11 +497,11 @@ function renderPlan() {
     ${mods.length > 1 ? `<div class="seg">${mods.map((m, i) => `<button type="button" class="${i === activeMod ? "on" : ""}" data-mod="${i}">${esc(m.name)}</button>`).join("")}</div>` : `<p class="lead" style="margin:16px 0 0;color:var(--text);font-weight:600">${esc(mods[0].name)}</p>`}
     <a class="route" target="_blank" rel="noopener" href="${esc(routeUrl())}">${ic("route")}Günün rotasını haritada aç</a>
     <ol class="tl">${stops.map((s, i) => `
-      <li class="st ${s.done ? "done" : ""}">
+      <li class="st ${s.done ? "done" : ""} ${isAdded(s) ? "added" : ""}">
         <div class="tm">${esc(s.time)}</div>
         <button type="button" class="dot" data-chk="${i}" aria-label="Tamamlandı">${ic("check")}</button>
         <div class="body">
-          <div class="row"><h3>${esc(s.title)}</h3>
+          ${isAdded(s) ? `<span class="added-tag">Eklendi</span>` : ""}<div class="row"><h3>${esc(s.title)}</h3>
             ${editMode ? `<button type="button" class="del" data-del="${i}" aria-label="Sil">${ic("x")}</button>` : `<a class="map-btn" target="_blank" rel="noopener" href="${esc(pinUrl(s.query || s.title))}" aria-label="Haritada aç">${ic("pin")}</a>`}
           </div>
           ${s.desc ? `<p class="desc">${esc(s.desc)}</p>` : ""}
@@ -580,7 +589,7 @@ async function addStop(ev) {
   data[activeDay].modules[activeMod].stops.push({
     time: $("newTime").value.trim() || "--:--", title,
     query: $("newMapQuery").value.trim() || title,
-    badge: $("newBadge").value.trim(), desc: $("newDesc").value.trim(), done: false
+    badge: $("newBadge").value.trim(), desc: $("newDesc").value.trim(), done: false, added: true
   });
   save(); renderPlan();
 }
