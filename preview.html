@@ -111,6 +111,8 @@
     .fc-btns a { padding: 11px 8px; font-size: 14.5px; }
     .menu-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(227,178,107,.12); color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 600; }
     .menu-link svg { width: 17px; height: 17px; }
+    .plan-food { margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .sec { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 24px; margin: 0 0 18px; }
     /* emergency */
     .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
     .sos-big svg { width: 44px; height: 44px; }
@@ -496,6 +498,7 @@ function renderPlan() {
         </div>
       </li>`).join("")}
     </ol>
+    ${(() => { const h = foodHtml(); return h ? `<div class="plan-food"><h2 class="sec">Bu günün yemek & aperitivo seçenekleri</h2>${h}</div>` : ""; })()}
     ${editMode ? `<form class="add" id="addForm">
       <h4>Bu güne yeni durak ekle</h4>
       <input id="newTime" placeholder="Saat (örn. 14:30)" />
@@ -509,7 +512,7 @@ function renderPlan() {
 }
 
 // ---- food ----
-function renderFood() {
+function foodHtml() {
   const info = DAY_INFO[activeDay] || { groups: [] };
   let groups = info.groups || [];
   if (info.lunchByTrip) {
@@ -518,7 +521,7 @@ function renderFood() {
     if (key) groups = [info.lunchByTrip[key], ...groups];
   }
   const clean = t => t.replace(/^[^\p{L}]+/u, "");
-  $("vFood").innerHTML = groups.length ? groups.map(g => `
+  return groups.length ? groups.map(g => `
     <div class="grp"><h2>${esc(clean(g.title))}</h2>
       <div class="rail">${g.items.map(it => `
         <div class="fc"><h3>${esc(it.n)}</h3>
@@ -530,7 +533,12 @@ function renderFood() {
           </div>
         </div>`).join("")}
       </div>
-    </div>`).join("") : `<p class="empty">Bu gün için yemek listesi yok.</p>`;
+    </div>`).join("") : "";
+}
+function renderFood() {
+  const p = dayParts(activeDay), h = foodHtml();
+  $("vFood").innerHTML = `<p class="lead">${esc(p.num)} Ocak ${esc(p.wd)} · yemek ve aperitivo seçenekleri</p>` +
+    (h || `<p class="empty">Bu gün için yemek listesi yok.</p>`);
 }
 
 function render() {
