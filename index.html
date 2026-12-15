@@ -853,6 +853,30 @@ $("lLink").addEventListener("input", () => {
   msg.className = "link-msg"; msg.hidden = false;
 });
 
+// ---- Android: keep the trip page reachable with Back ----
+// Map links open in the Google Maps app (Back returns here); other outside links open in this same tab.
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+function isMapUrl(u) {
+  const h = u.hostname.replace(/^www\./, "");
+  return h === "maps.app.goo.gl" || h === "goo.gl" || h === "maps.google.com" ||
+    (/^google\.[a-z.]+$/.test(h) && u.pathname.startsWith("/maps"));
+}
+document.addEventListener("click", e => {
+  if (!IS_ANDROID || e.defaultPrevented) return;
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  let u;
+  try { u = new URL(a.href); } catch (err) { return; }
+  if (u.protocol !== "https:" || u.origin === location.origin) return;
+  e.preventDefault();
+  if (isMapUrl(u)) {
+    location.href = "intent://" + u.host + u.pathname + u.search + u.hash.replace(/#/g, "%23") +
+      "#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=" + encodeURIComponent(u.href) + ";end";
+  } else {
+    location.href = u.href;
+  }
+}, true);
+
 // ---- emergency (number stays on this phone only) ----
 const NUM_KEY = "milano2027_sos_num", HIDE_KEY = "milano2027_sos_hide";
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
