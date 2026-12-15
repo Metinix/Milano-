@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trip To Milano</title>
+  <meta name="theme-color" content="#0b0c0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Trip To Milano" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c0f; --s1: #14161b; --s2: #1c1f26; --line: #262a33;
+      --text: #f4f5f7; --muted: #9aa0ab; --dim: #6b717c;
+      --blue: #3a4f9a; --blue-hi: #a3b4f2; --blue-soft: rgba(58,79,154,.22);
+      --red: #ef4444; --green: #34c37f; --gold: #e3b26b;
+      --tab-h: 68px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); }
+    body { font: 400 17px/1.5 "Inter", -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 24px); }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    [hidden] { display: none !important; }
+
+    /* top */
+    .top { position: sticky; top: 0; z-index: 50; background: rgba(11,12,15,.82); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); padding: calc(14px + env(safe-area-inset-top)) 20px 12px; border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .top.scrolled { border-bottom-color: var(--line); }
+    .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--s1); display: grid; place-items: center; color: var(--text); }
+    .icon-btn.on { background: var(--gold); color: #111; border-color: var(--gold); }
+    .brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin: 0; letter-spacing: -.3px; text-transform: none; color: var(--text); }
+    .title { font-size: 17px; font-weight: 600; line-height: 1.3; margin: 8px 0 0; color: var(--blue-hi); }
+    .title small { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+    .days { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+    .days::-webkit-scrollbar { display: none; }
+    .day { flex: 1; min-width: 64px; border: 1px solid var(--line); background: var(--s1); border-radius: 16px; padding: 8px 6px; text-align: center; transition: all .2s; }
+    .day b { display: block; font-size: 20px; font-weight: 600; line-height: 1.2; }
+    .day span { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .day.on { background: var(--blue); border-color: var(--blue); box-shadow: 0 8px 24px rgba(58,79,154,.45); }
+    .day.on span { color: #dfe5ff; }
+
+    main { max-width: 640px; margin: 0 auto; padding: 18px 20px 0; }
+    .view { animation: in .28s ease both; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .lead { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+    .info { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: #cdd2dc; background: var(--s1); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; line-height: 1.45; }
+    .info svg { color: var(--blue-hi); margin-top: 1px; }
+    details.info { display: block; }
+    details.info summary { list-style: none; display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--text); cursor: pointer; }
+    details.info summary::-webkit-details-marker { display: none; }
+    details.info summary .chev { margin-left: auto; transition: transform .2s; color: var(--muted); }
+    details[open].info summary .chev { transform: rotate(180deg); }
+    details.info p { margin: 10px 0 0; }
+
+    .seg { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px -20px 4px; padding: 0 20px; }
+    .seg::-webkit-scrollbar { display: none; }
+    .seg button { flex: none; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 9px 15px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+    .seg button.on { background: var(--text); color: #0b0c0f; border-color: var(--text); }
+
+    .route { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 16px 0 8px; padding: 15px; border-radius: 16px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 10px 28px rgba(58,79,154,.35); }
+
+    /* timeline */
+    .tl { position: relative; margin: 18px 0 0; padding: 0; list-style: none; }
+    .tl::before { content: ""; position: absolute; left: 61px; top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; }
+    .st { display: grid; grid-template-columns: 48px 28px 1fr; gap: 0 12px; padding: 6px 0 22px; position: relative; }
+    .st .tm { font-size: 14px; font-weight: 600; color: var(--blue-hi); padding-top: 3px; text-align: right; font-variant-numeric: tabular-nums; }
+    .dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); display: grid; place-items: center; padding: 0; position: relative; z-index: 1; color: transparent; transition: all .2s; }
+    .dot svg { width: 16px; height: 16px; stroke-width: 3; }
+    .st.done .dot { background: var(--green); border-color: var(--green); color: #0b0c0f; }
+    .body { min-width: 0; }
+    .row { display: flex; gap: 10px; align-items: flex-start; }
+    .st h3 { font-size: 17.5px; font-weight: 600; line-height: 1.35; margin: 2px 0 4px; flex: 1; }
+    .st.done h3 { text-decoration: line-through; color: var(--dim); }
+    .st.done .desc, .st.done .meta { opacity: .5; }
+    .desc { font-size: 15.5px; color: #c3c8d1; margin: 0 0 8px; }
+    .meta { font-size: 13.5px; color: var(--muted); }
+    .map-btn { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--blue-soft); color: var(--blue-hi); display: grid; place-items: center; text-decoration: none; }
+    .del { flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(239,68,68,.15); color: var(--red); border: none; display: grid; place-items: center; }
+
+    .add { background: var(--s1); border: 1px dashed var(--blue); border-radius: 18px; padding: 16px; margin-top: 8px; }
+    .add h4 { margin: 0 0 12px; font-size: 15px; color: var(--blue-hi); }
+    .add input, .add textarea, .field { width: 100%; background: var(--s2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; font-size: 16px; outline: none; }
+    .add input:focus, .add textarea:focus, .field:focus { border-color: var(--blue-hi); }
+    .btn { width: 100%; border: none; border-radius: 14px; padding: 14px; font-weight: 600; font-size: 16px; background: var(--blue); color: #fff; }
+    .link { display: block; margin: 26px auto 0; background: none; border: none; color: var(--dim); font-size: 13.5px; text-decoration: underline; }
+
+    /* food */
+    .grp { margin: 0 0 26px; }
+    .grp h2 { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+    .rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 6px; scrollbar-width: none; }
+    .rail::-webkit-scrollbar { display: none; }
+    .fc { flex: none; width: 82%; max-width: 320px; scroll-snap-align: start; background: var(--s1); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; }
+    .fc h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; line-height: 1.3; }
+    .tier { align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(52,195,127,.14); color: #6fe0a9; margin-bottom: 10px; }
+    .tier.hi { background: rgba(227,178,107,.15); color: var(--gold); }
+    .fc p { font-size: 15px; color: #c3c8d1; margin: 0 0 14px; flex: 1; }
+    .fc a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border-radius: 12px; background: var(--blue-soft); color: var(--blue-hi); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .empty { color: var(--muted); text-align: center; padding: 40px 10px; }
+
+    .fc-btns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+    .fc-btns a { padding: 11px 8px; font-size: 14.5px; }
+    .menu-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(227,178,107,.12); color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .menu-link svg { width: 17px; height: 17px; }
+    .plan-food { margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .sec { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 24px; margin: 0 0 18px; }
+    .add-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 8px; padding: 14px; border-radius: 16px; border: 1.5px dashed var(--blue); background: transparent; color: var(--blue-hi); font-weight: 600; font-size: 16px; }
+    .hint { font-size: 13.5px; color: var(--muted); margin: -4px 0 12px; }
+    .st.added .body { background: var(--s2); border: 1px solid #343944; border-radius: 14px; padding: 10px 12px; margin-top: -4px; }
+    .st.added .dot { border-style: dashed; border-color: #5b616d; }
+    .added-tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .4px; color: #b9bec8; background: #2c3039; border-radius: 6px; padding: 2px 7px; margin-bottom: 4px; }
+    .tabbar button { max-width: 96px; }
+    .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .types button { border: 1px solid var(--line); background: var(--s2); color: var(--muted); border-radius: 12px; padding: 10px; font-weight: 600; font-size: 14.5px; }
+    .types button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .li { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-top: 12px; }
+    .li-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-hi); }
+    .li-x { margin-left: auto; width: 32px; height: 32px; border-radius: 10px; border: none; background: rgba(239,68,68,.12); color: var(--red); display: grid; place-items: center; }
+    .li-x svg { width: 16px; height: 16px; }
+    .li h3 { font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
+    .li .sub { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+    .li-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .li-btns a, .li-btns button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 8px; border-radius: 12px; font-weight: 600; font-size: 14.5px; text-decoration: none; border: none; }
+    .li-btns a { background: var(--s2); color: var(--text); }
+    .li-btns button { background: var(--blue); color: #fff; }
+    .sugg { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .sugg p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .sg { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--s2); margin-bottom: 8px; }
+    .sg div { flex: 1; font-size: 15px; } .sg small { display: block; color: var(--muted); font-size: 13px; }
+    .sg button { border: none; border-radius: 10px; padding: 9px 12px; background: var(--green); color: #0b0c0f; font-weight: 700; font-size: 14px; }
+    .done-tag { font-size: 13.5px; color: var(--green); margin: 10px 0 0; }
+    #lLink { width: 100%; resize: none; font: inherit; }
+    .link-msg { font-size: 13.5px; color: var(--green); margin: -2px 0 10px; }
+    .link-msg.warn { color: var(--gold); }
+    .osm { font-size: 11.5px; color: var(--dim); text-align: center; margin-top: 24px; }
+    /* emergency */
+    .sos-big { width: 100%; aspect-ratio: 1.6; border: none; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #ff6b6b, var(--red) 60%, #b91c1c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; box-shadow: 0 18px 40px rgba(239,68,68,.35); }
+    .sos-big svg { width: 44px; height: 44px; }
+    .sos-big small { font-size: 14px; font-weight: 500; opacity: .9; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .tile { border-radius: 22px; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; font-weight: 600; font-size: 17px; border: 1px solid var(--line); background: var(--s1); color: var(--text); text-align: left; }
+    .tile svg { width: 26px; height: 26px; }
+    .tile.call svg { color: var(--green); }
+    .tile.e112 svg { color: var(--red); }
+    .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; }
+    .tile.wide svg { color: var(--gold); }
+    .tile.wide span small { display: block; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .msg { font-size: 14.5px; color: var(--muted); text-align: center; min-height: 1.4em; margin: 12px 0 0; }
+    .setup { background: var(--s1); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+    .setup h3 { margin: 0 0 6px; font-size: 18px; }
+    .setup p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+
+    /* tab bar */
+    .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; justify-content: space-around; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(14,15,19,.86); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-top: 1px solid var(--line); }
+    .tabbar button { flex: 1; max-width: 120px; border: none; background: none; color: var(--dim); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; padding: 6px 0; border-radius: 14px; }
+    .tabbar button svg { width: 24px; height: 24px; }
+    .tabbar button.on { color: var(--text); }
+    .tabbar button.on svg { color: var(--blue-hi); }
+    .tabbar button.sos-tab svg { color: var(--red); }
+
+    /* overlays */
+    .hotel-card { position: fixed; inset: 0; background: #fff; color: #111; z-index: 300; display: flex; flex-direction: column; justify-content: center; padding: 28px; padding-top: calc(28px + env(safe-area-inset-top)); text-align: center; }
+    .hotel-card .it { font-size: 1.5rem; line-height: 1.35; margin: 0 0 18px; }
+    .hotel-card .addr { font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin: 0 0 18px; color: #1b2a5e; }
+    .hotel-card .tr { font-size: 1rem; color: #555; margin: 0 0 24px; }
+    .dlg-wrap { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200; }
+    .dlg { background: var(--s2); border: 1px solid var(--line); border-radius: 20px; padding: 20px; max-width: 360px; width: 100%; }
+    .dlg p { margin: 0 0 16px; }
+    .dlg-btns { display: flex; gap: 8px; justify-content: flex-end; }
+    .dlg-btns button { padding: 10px 16px; border-radius: 12px; font-weight: 600; border: 1px solid var(--line); background: var(--s1); }
+    .dlg-btns .ok { background: var(--blue); border-color: var(--blue); color: #fff; }
+  </style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="eyebrow"><h1 class="brand">Trip To Milano</h1><button id="editBtn" class="icon-btn" type="button" aria-label="Düzenle"></button></div>
+  <div class="title" id="title"></div>
+  <div class="days" id="days"></div>
+</header>
+
+<main>
+  <section id="vPlan" class="view"></section>
+  <section id="vFood" class="view" hidden></section>
+  <section id="vList" class="view" hidden>
+    <p class="lead">Gitmek istediğiniz yerleri buraya kaydedin. "Gün öner" en yakın günü bulur.</p>
+    <button id="listAddBtn" class="add-btn" type="button"><span data-i="plus"></span>Yer ekle</button>
+    <form id="listForm" class="add" hidden>
+      <h4>Listeye yer ekle</h4>
+      <div class="types" id="typePick">
+        <button type="button" data-type="ogle" class="on">Öğle</button>
+        <button type="button" data-type="aksam">Akşam</button>
+        <button type="button" data-type="aperitivo">Aperitivo</button>
+        <button type="button" data-type="gezi">Gezilecek yer</button>
+      </div>
+      <textarea id="lLink" rows="2" placeholder="Google Maps linkini yapıştırın (isteğe bağlı)"></textarea>
+      <p id="lLinkMsg" class="link-msg" hidden></p>
+      <input id="lName" placeholder="Yer adı (örn. Trattoria Milanese)" />
+      <input id="lAddr" placeholder="Adres veya semt (isteğe bağlı)" />
+      <input id="lNote" placeholder="Kısa not (isteğe bağlı)" />
+      <button class="btn" type="submit">Kaydet</button>
+      <button id="listCancel" class="link" type="button">Vazgeç</button>
+    </form>
+    <div id="listItems"></div>
+    <p class="osm">Konum araması: © OpenStreetMap katkıcıları</p>
+  </section>
+  <section id="vSos" class="view" hidden>
+    <div id="sosMain" hidden>
+      <button id="sosLoc" class="sos-big" type="button"><span data-i="pin"></span>Konumumu Gönder<small>WhatsApp ile haritada yerimi yollar</small></button>
+      <div class="tiles">
+        <a id="sosCall" class="tile call" href="#"><span data-i="phone"></span>Oğlumu Ara</a>
+        <a class="tile e112" href="tel:112"><span data-i="siren"></span>112 Acil</a>
+        <button id="sosHotel" class="tile wide" type="button"><span data-i="car"></span><span>Otele Dönüş Kartı<small>Taksi şoförüne gösterin</small></span></button>
+      </div>
+      <p id="sosMsg" class="msg" role="status"></p>
+      <button id="sosChange" class="link" type="button">Acil durum numarasını değiştir</button>
+    </div>
+    <form id="sosSetup" class="setup" hidden>
+      <h3>Acil durum numarası</h3>
+      <p>Konum ve arama butonlarının ulaşacağı numarayı bir kez yazın. Numara sadece bu telefonda saklanır.</p>
+      <input id="sosNum" class="field" type="tel" inputmode="tel" autocomplete="off" placeholder="+90 5xx xxx xx xx" />
+      <button class="btn" type="submit">Kaydet</button>
+      <button id="sosSkip" class="link" type="button">Bu telefonda gerekmez</button>
+    </form>
+    <div id="sosHidden" hidden>
+      <p class="empty">Acil durum butonları bu telefonda kapalı.</p>
+      <button id="sosShow" class="btn" type="button">Açmak için dokunun</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button type="button" data-v="Plan" class="on"><span data-i="calendar"></span>Plan</button>
+  <button type="button" data-v="Food"><span data-i="food"></span>Yemek</button>
+  <button type="button" data-v="List"><span data-i="bookmark"></span>Listem</button>
+  <button type="button" data-v="Sos" class="sos-tab"><span data-i="siren"></span>Acil</button>
+</nav>
+
+<div id="hotelCard" class="hotel-card" hidden role="dialog" aria-modal="true">
+  <p class="it">Per favore, mi porti a questo indirizzo:</p>
+  <p class="addr">Enterprise Hotel<br>Corso Sempione 91<br>Milano</p>
+  <p class="tr">Lütfen beni bu adrese götürün.</p>
+  <button id="hotelClose" class="btn" type="button" style="background:#1b2a5e">Kapat</button>
+</div>
+
+<div id="dlgWrap" class="dlg-wrap" hidden>
+  <div class="dlg" role="dialog" aria-modal="true">
+    <p id="dlgText"></p>
+    <div class="dlg-btns">
+      <button id="dlgCancel" type="button">Vazgeç</button>
+      <button id="dlgOk" class="ok" type="button">Tamam</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_DATA = [
+  {
+    day: "1. Gün • 1 Ocak",
+    note: "ℹ️ Mağaza Notu: 1 Ocak resmi tatil olduğu için Uniqlo ve outlet mağazaları kapalıdır; alışverişimizi yarın (2 Ocak Cumartesi) yapıyoruz.",
+    modules: [
+      {
+        name: "Yılbaşı Yürüyüşü & Yerel Lezzetler (~12 km)",
+        stops: [
+          { time: "09:30", title: "Sabah Kahvesi: Caffè San Marco", query: "Corso Sempione 81, Milan", badge: "🚶 Otele 3 dk yürüme • €4–€7", desc: "Yılbaşı sabahı açık olan sıcak mahalle kafesi; kruvasan ve espresso.", done: false },
+          { time: "10:15", title: "CityLife Parkı & Modern Kuleler", query: "CityLife Park, Milan", badge: "🚶 Otelden 10 dk yürüme • Ücretsiz", desc: "Modern gökdelenler ve geniş park yürüyüşü.", done: false },
+          { time: "11:30", title: "Arco della Pace & Parco Sempione", query: "Arco della Pace, Milan", badge: "🚋 1 No'lu Tramvay (6 durak) • Ücretsiz", desc: "Zafer Takı'ndan başlayıp park içinden Castello Sforzesco yönüne yürüyüş.", done: false },
+          { time: "13:30", title: "Yerel Öğle Yemeği: Trattoria Il Quadrifoglio", query: "Via Giulio Cesare Procaccini 21, Milan", badge: "🍝 Yerel Aile İşletmesi • €20–€30", desc: "Turistik kalabalıktan uzak, safranlı risotto ve taze makarnalarıyla ünlü mahalle trattoriası.", done: false },
+          { time: "15:30", title: "Duomo Meydanı & Galleria Vittorio Emanuele II", query: "Duomo di Milano", badge: "🚋 14 veya 19 No'lu Tramvay • Teras €16–€30", desc: "Asansörle Duomo teraslarına çıkış ve yılbaşı ışıkları altında cam kubbeli pasaj yürüyüşü.", done: false },
+          { time: "17:00", title: "Sıcak Atıştırmalık: Cesarino", query: "Via Pattari 2, Milan", badge: "🥖 El Yapımı Sıcak Panini • €5.50–€8.50", desc: "Duomo hemen arkasında ekşi mayalı ekmekle hazırlanan sıcak paniniler.", done: false },
+          { time: "19:00", title: "Yerel Akşam Yemeği: Un'Altra Pasta", query: "Via Bergamini 5, Milan", badge: "🍽️ Yerel Mahalle Mutfağı • €12–€20", desc: "Ara sokakta ev yapımı lazanya ve 72 saat mayalı Roma pinsası.", done: false }
+        ]
+      }
+    ]
+  },
+  {
+    day: "2. Gün • 2 Ocak",
+    note: "🛍️ Cumartesi Alışveriş & Kanallar Günü: Uniqlo ve Milano şehir içi outlet mağazaları bugün tam gün açık!",
+    modules: [
+      {
+        name: "Brera, Uniqlo, Outlet & Navigli",
+        stops: [
+          { time: "09:30", title: "Brera Sanat Mahallesi & Pinacoteca Avlusu", query: "Via Brera 28, Milan", badge: "🚋 1 veya 14 No'lu Tramvay • Avlu Ücretsiz", desc: "Arnavut kaldırımlı Brera sokaklarında sabah yürüyüşü (müze girişi €15, avlu ücretsiz).", done: false },
+          { time: "11:00", title: "Alışveriş 1: Uniqlo Milano (Cordusio)", query: "Via Cordusio 2, Milan", badge: "🧥 10:00–20:00 Açık", desc: "Kışlık ultra hafif kaz tüyü montlar, termal içlikler ve kaşmir kazaklar.", done: false },
+          { time: "12:15", title: "Yerel Öğle Yemeği: Luna Rossa", query: "Via Broletto 26, Milan", badge: "🍕 Milanoluların Öğle Durağı • €10–€20", desc: "Turistlerden uzak, odun fırını ince hamur pizza ve günlük makarnalar.", done: false },
+          { time: "13:30", title: "Alışveriş 2: The Highline Outlet", query: "Corso Vittorio Emanuele II 30, Milan", badge: "🏷️ Duomo Yanı Outlet (%50–80 İndirim)", desc: "İtalyan markalarında büyük indirimler sunan şehir içi outlet. (Büyük alternatif: Il Salvagente – Via Fratelli Bronzetti 16)", done: false },
+          { time: "15:30", title: "Navigli Kanalları Yürüyüşü", query: "Alzaia Naviglio Grande, Milan", badge: "🚋 14 No'lu Tramvay ile Doğrudan", desc: "Naviglio Grande ve Naviglio Pavese kanalları boyunca 5–6 km'lik keyifli yürüyüş.", done: false },
+          { time: "16:45", title: "Mahalle Pastanesi: Pasticceria Fugazza", query: "Via Vigevano 45, Milan", badge: "☕ Anne-Oğul Pastanesi • €1.60 Cappuccino", desc: "Sıcak bomboloni ve geleneksel Milano hamur işleri. (Alternatif sıcak focaccia: Il Pane della Ripa)", done: false },
+          { time: "19:00", title: "Yerel Akşam Yemeği: Osteria Milanese OSSBUS", query: "Via Magolfa 1, Milan", badge: "🍷 Geleneksel Milano Mutfağı • €20–€30", desc: "Kanal kalabalığının bir arka sokağında anne usulü Milano yemekleri. (Alternatif: Trattoria Bolognese da Mauro)", done: false }
+        ]
+      }
+    ]
+  },
+  {
+    day: "3. Gün • 3 Ocak",
+    note: "🚆 Pazar Kaçamak Günü: Sabah kahvaltısında aşağıdaki 5 seçenekten hangisini isterseniz ona göre istasyona geçiyoruz.",
+    modules: [
+      {
+        name: "🇨🇭 A: Lugano (İsviçre)",
+        stops: [
+          { time: "09:00", title: "Milano Centrale → Lugano Treni", query: "Lugano Railway Station, Switzerland", badge: "🚆 Aktarmasız 75 dk • ~€28–€45", desc: "Otel önünden 14 no'lu tramvayla Milano Centrale'ye geçiyoruz. Pasaportları mutlaka yanınıza alın!", done: false },
+          { time: "10:45", title: "Via Nassa, Parco Ciani & Gandria Köyü", query: "Parco Ciani, Lugano", badge: "🚶 Göl Kıyısı & Zeytin Yolu (3.5 km)", desc: "Alp manzaralı göl parkından Zeytin Yolu patikasını izleyerek araçsız tarihi Gandria köyüne yürüyüş.", done: false },
+          { time: "13:30", title: "Yerel İsviçre Öğle Yemeği: Grotto del Pep", query: "Ristorante Grotto del Pep, Via Arbostora 18, 6913 Lugano, Switzerland", badge: "🧀 Yerlilerin Taş Mahzen Restoranı", desc: "Turistik sahilden uzak, odun ateşinde etler ve polenta sunan otantik Ticino grotto'su.", done: false }
+        ]
+      },
+      {
+        name: "🇨🇭 B: Bellinzona (İsviçre)",
+        stops: [
+          { time: "09:00", title: "Milano Centrale → Bellinzona Treni", query: "Bellinzona Railway Station, Switzerland", badge: "🚆 Aktarmasız 95 dk • ~€42–€60", desc: "UNESCO Dünya Mirası Üç Kaleler şehrine doğrudan tren. Pasaportları unutmayın!", done: false },
+          { time: "11:00", title: "Castelgrande & Montebello Kaleleri", query: "Castelgrande, Bellinzona", badge: "🏰 UNESCO Orta Çağ Kaleleri (7 km)", desc: "Asansörle Castelgrande'ye çıkıp taş surlardan Montebello Kalesi'ne Alp vadisi manzaralı yürüyüş.", done: false },
+          { time: "13:30", title: "Yerel Öğle Yemeği: Agape Lounge Bistrot", query: "Piazza Collegiata 12, Bellinzona", badge: "🍽️ Eski Şehir Merkezi", desc: "Tarihi meydanda yerel Ticino lezzetleri.", done: false }
+        ]
+      },
+      {
+        name: "🇮🇹 C: Como Gölü (En Kolay)",
+        stops: [
+          { time: "09:15", title: "Domodossola → Como Lago Treni", query: "Como Nord Lago Railway Station", badge: "🚆 Otele 6 dk istasyondan 55 dk • ~€10.40", desc: "Aktarmasız tek trenle doğrudan Como göl kenarına ulaşıyoruz.", done: false },
+          { time: "10:30", title: "Villa Olmo Sahil Yürüyüşü & Brunate Füniküleri", query: "Via Simone Cantoni 1, Como", badge: "🚠 Füniküler €6.60 • 5 km Sahil", desc: "Göl kıyısından Villa Olmo'ya yürüyüp fünikülerle Brunate tepesinden Alpler'i izliyoruz.", done: false },
+          { time: "13:30", title: "Yerel Öğle Yemeği: Osteria del Gallo", query: "Via Vitani 16, Como", badge: "🍝 Ara Sokak Aile İşletmesi • €20–€30", desc: "Sahildeki turistik yerlerin aksine günlük değişen gerçek ev yemekleri.", done: false }
+        ]
+      },
+      {
+        name: "🇮🇹 D: Stresa (Maggiore Gölü)",
+        stops: [
+          { time: "09:00", title: "Milano Centrale → Stresa Treni", query: "Stresa Railway Station, Italy", badge: "🚆 Aktarmasız 70 dk • ~€18–€22", desc: "Maggiore Gölü'nün zarif sahil kasabasına doğrudan tren.", done: false },
+          { time: "10:30", title: "Lungolago Kordonu & Balıkçılar Adası", query: "Lungolago di Stresa", badge: "⛵ 7 km Göl Yürüyüşü + Tekne", desc: "Belle Époque villaları önünden yürüyüş ve tekneyle Isola dei Pescatori geçişi.", done: false }
+        ]
+      },
+      {
+        name: "🇮🇹 E: Torino (Yağmur Korumalı)",
+        stops: [
+          { time: "09:00", title: "Hızlı Trenle Torino'ya Geçiş", query: "Torino Porta Nuova Railway Station", badge: "🚄 Frecciarossa / Italo 55 dk • ~€20–€45", desc: "Hava soğuk veya yağmurluysa 18 km kapalı kemerli yürüyüş caddeleriyle (Portici) ideal rota.", done: false },
+          { time: "10:30", title: "Piazza Castello & Mole Antonelliana", query: "Via Montebello 20, Turin", badge: "🏛️ 10 km Kemerli Caddeler", desc: "Kraliyet meydanları ve tarihi kafelerde sıcak çikolatalı Bicerin molası.", done: false },
+          { time: "13:30", title: "Yerel Esnaf Lokantası: Piola da Cianci", query: "Largo IV Marzo 9/b, Turin", badge: "🍽️ Torino'nun En Sevilen Yereli • €15–€25", desc: "Samimi, bütçe dostu geleneksel Piemonte yemekleri.", done: false }
+        ]
+      }
+    ]
+  },
+  {
+    day: "4. Gün • 4 Ocak",
+    note: "✈️ Malpensa (MXP) 13:00 Uçuşu: Rahat check-in için en geç 10:15'te otelden ayrılıyoruz.",
+    modules: [
+      {
+        name: "Sabah Kahvesi, Kale Yürüyüşü & Malpensa",
+        stops: [
+          { time: "08:15", title: "Sabah Kahvesi: PASTRYLAB", query: "Via Luigi Canonica 59, Milan", badge: "🥐 Otele 12 dk yürüme • €1.10 Espresso", desc: "Mahalle pastanesinde taze kremalı cannoncini ve brioche.", done: false },
+          { time: "09:00", title: "Castello Sforzesco & Al Politico", query: "Piazza Castello 5, Milan", badge: "🚋 1 No'lu Tramvay • Panini €8.50–€10", desc: "Sabah sakinliğinde kale avluları yürüyüşü ve 1991'den beri açık yerel büfede sıcak panini.", done: false },
+          { time: "10:15", title: "Otel Çıkışı (Enterprise Hotel)", query: "Corso Sempione 91, Milan", badge: "🧳 En geç 10:15 Check-out", desc: "Valizleri alıp Malpensa transferine geçiyoruz.", done: false },
+          { time: "10:30", title: "Malpensa (MXP) Transfer – Seçenek 1 (Otobüs)", query: "Via Teodorico, Milan", badge: "🚌 55 dk • Kişi başı €10–€11", desc: "Otelden 10 dk yürüme mesafesindeki Via Teodorico durağından doğrudan havalimanı otobüsü.", done: false },
+          { time: "10:30", title: "Malpensa (MXP) Transfer – Seçenek 2 (Tren)", query: "Milano Cadorna Railway Station", badge: "🚆 38 dk Tren • Kişi başı €13", desc: "Otel önünden 1 no'lu tramvayla Cadorna istasyonuna inip Malpensa Express treni.", done: false }
+        ]
+      }
+    ]
+  }
+];
+
+const o = (n, a, t, w, mapName) => ({ n, t, w, q: (mapName || n) + ", " + a });
+const DAY_INFO = [
+  {
+    sub: "1 Ocak Cuma • Sempione, CityLife & Duomo",
+    note2: "🍽️ 1 Ocak resmi tatil olduğu için açıktaki en iyi yerel mekanlar seçildi.",
+    groups: [
+      { title: "🍝 Öğle Yemeği Seçenekleri (Sempione & Brera)", items: [
+        o("Trattoria Il Quadrifoglio", "Via Giulio Cesare Procaccini 21, Milan", "[€] (€20–€30)", "1 Ocak'ta açık, aile işletmesi, safranlı risotto ve taze makarnalar."),
+        o("Taberna San Tomaso", "Via San Tomaso 5, Milan", "[€] (€15–€25)", "Brera ve Duomo arasında Milanolu çalışanların öğle yemeği durağı, €9–€15 günlük ev yemekleri."),
+        o("Salsamenteria di Parma", "Via Ponte Vetero 11, Milan", "[€] (€20–€30)", "Brera'da kasede içilen Lambrusco şarabı ve el yapımı Parma tortelli."),
+        o("Al Cantinone", "Via Agnello 19, Milan", "[m/h €] (€35–€50)", "17. yüzyıldan kalma tarihi mahzende klasik Milano ossobuco ve cotoletta (12:00–22:00 kesintisiz açık).")
+      ]},
+      { title: "🍷 Aperitivo (Duomo & Brera)", items: [
+        o("Al Cantinone Aperitivo", "Via Agnello 19, Milan", "[€] (€10)", "18:00–21:00 arası €10 karşılığında içecek + sıcak gnocco fritto, risotto ve açık büfe ikramlar.", "Al Cantinone"),
+        o("Salsamenteria di Parma Aperitivo", "Via Ponte Vetero 11, Milan", "[€] (€10–€14)", "Spritz eşliğinde kızarmış polenta ve Parma şarküteri tabağı.", "Salsamenteria di Parma"),
+        o("Bar Basso (Efsanevi Lokal Bar)", "Via Plinio 39, Milan", "[€] (€10–€13)", "Negroni Sbagliato'nun doğduğu 1947 tarihli ikonik Milano mahalle barı.", "Bar Basso")
+      ]},
+      { title: "🍽️ Akşam Yemeği Seçenekleri (Merkez & Sempione)", items: [
+        o("Un'Altra Pasta", "Via Bergamini 5, Milan", "[€] (€12–€20)", "Duomo'ya 5 dk yürüme mesafesinde ara sokakta 72 saat mayalı Roma pinsası ve ev yapımı lazanya."),
+        o("Osteria da Fortunata - Brera", "Via Fiori Chiari 13, Milan", "[€] (€20–€30)", "Vitrin önünde elde açılan taze makarnalar ve tiramisu (rezervasyonsuz erken gitmek iyi olur)."),
+        o("Nerino Dieci Trattoria", "Via Nerino 10, Milan", "[m/h €] (€30–€50)", "Tarihi merkezde kirişli tavana sahip sıcak trattoria; deniz mahsullü tagliolini ve etler."),
+        o("Gloria Osteria Milano", "Via Tivoli 3, Milan", "[m/h €] (€35–€60)", "1960'lar İtalyan villası atmosferinde her sabah elde açılan taze makarnalar ve dev tatlılar.")
+      ]}
+    ]
+  },
+  {
+    sub: "2 Ocak Cumartesi • Brera, Uniqlo/Outlet Alışverişi & Navigli",
+    groups: [
+      { title: "🍕 Öğle Yemeği Seçenekleri (Merkez & Alışveriş)", items: [
+        o("Luna Rossa", "Via Broletto 26, Milan", "[€] (€10–€20)", "Cordusio Uniqlo'ya 3 dk mesafede Milanoluların odun fırını ince hamur pizza & makarna durağı."),
+        o("Cesarino", "Via Pattari 2, Milan", "[€] (€6–€9)", "Duomo arkasında 40 çeşit ekşi mayalı sıcak panini (hızlı ve bütçe dostu öğle molası)."),
+        o("Panozzi e Panelli Bottega Meneghina", "Via Bergamini 15, Milan", "[€] (€7–€9)", "5.0 puanlı küçük fırında taze pişen ekmeklerle sıcak panini."),
+        o("Ristorante Nabucco", "Via Fiori Chiari 10, Milan", "[m/h €] (€35–€55)", "Brera'da 1970'lerden beri klasik Milano ve Toskana mutfağı.")
+      ]},
+      { title: "🍷 Aperitivo (Navigli)", items: [
+        o("Winelivery Bar Navigli", "Via Casale 3a, Milan", "[€] (€5–€10)", "4.9 puanlı lokal şarap barı; €5–€8 içecek yanında sürekli yenilenen cips ve sıcak focaccia."),
+        o("Felix Navigli", "Via Filippo Argelati 1, Milan", "[€] (€8–€12)", "Ana kanal kalabalığının bir adım gerisinde samimi kokteyl & gurme panini barı."),
+        o("La Prosciutteria Milano Navigli", "Ripa di Porta Ticinese 53, Milan", "[€] (€10–€18)", "Isıtmalı kanal terasında Toskana peynir-şarküteri tahtaları ve kadeh şarap.")
+      ]},
+      { title: "🍽️ Akşam Yemeği Seçenekleri (Navigli)", items: [
+        o("Osteria Milanese OSSBUS", "Via Magolfa 1, Milan", "[€] (€20–€30)", "Kanalın bir arka sokağında gerçek 'anne usulü' Milano mutfağı ve ossobuco."),
+        o("Le Striatelle di Nonna Mafalda", "Via Vigevano 11, Milan", "[€] (€18–€28)", "Kadın girişimi aile işletmesi; elde açılan makarnalar ve özel 'striatella' pideleri."),
+        o("Trattoria Bolognese da Mauro", "Via Elia Lombardini 14, Milan", "[€] (€20–€30)", "Turist tuzağından uzak, bol porsiyonlu geleneksel aile trattoriası."),
+        o("Luca e Andrea Bar - Ristorante", "Alzaia Naviglio Grande 34, Milan", "[€] (€20–€30)", "Kanal kıyısında kimliğini korumuş nadir klasik mekanlardan; ossobuco ve ev yapımı tiramisu.")
+      ]}
+    ]
+  },
+  {
+    sub: "3 Ocak Pazar • Şehir Dışı Kaçamak & Akşam Milano Aperitivo",
+    lunchByTrip: {
+      A: { title: "🧀 Öğle Yemeği Seçenekleri (Lugano)", items: [
+        o("Ristorante Grotto del Pep", "Via Arbostora 18, 6913 Lugano, Switzerland", "[m/h CHF] (CHF 30–55)", "Yerlilerin gittiği taş mahzen (grotto); odun ateşinde kaburga ve polenta."),
+        o("Grotto Pierino", "Cürégia Végia 2, 6963 Curéggia, Switzerland", "[m/h CHF] (CHF 30–50)", "Lugano tepesinde şömineli aile grotto'su; sebze çorbası, brasato ve polenta."),
+        o("Grotto San Salvatore", "Via Minudra 1, 6912 Pazzallo, Switzerland", "[m/h CHF] (CHF 25–45)", "Kışın da açık yerel grotto; ev yapımı gnocchi ve Ticino sosisi.")
+      ]},
+      C: { title: "🍝 Öğle Yemeği Seçenekleri (Como)", items: [
+        o("Osteria del Gallo", "Via Vitani 16, Como, Italy", "[€] (€20–€30)", "Sahil kalabalığından uzak ara sokakta aile işletmesi; günlük değişen ev yemekleri."),
+        o("Lavitaèbella", "Via Pietro Boldoni 16, Como, Italy", "[€] (€20–€30)", "Göl levrekli risotto ve taze makarnalarıyla sevilen yerel restoran."),
+        o("Osteria Figli dei Fiori", "Via Borgovico 33, Como, Italy", "[m/h €] (€35–€50)", "Eski çiçek serası içinde şık ama samimi Lombard mutfağı.")
+      ]},
+      E: { title: "🍽️ Öğle Yemeği Seçenekleri (Torino)", items: [
+        o("Piola da Cianci", "Largo IV Marzo 9/b, Turin, Italy", "[€] (€15–€25)", "Torino'nun en ünlü bütçe dostu esnaf lokantası (piola)."),
+        o("La Taverna Dei Mercanti", "Via dei Mercanti 21, Turin, Italy", "[m/h €] (€35–€50)", "Geleneksel Piemonte mutfağı, agnolotti ve et yemekleri."),
+        o("Scannabue Caffè Restaurant", "Largo Saluzzo 25/h, Turin, Italy", "[m/h €] (€35–€50)", "San Salvario mahallesinde yerlilerin favori modern bistrosudur.")
+      ]}
+    },
+    groups: [
+      { title: "🍷 Aperitivo (Akşam Milano'ya Dönüş)", items: [
+        o("N'Ombra de Vin (Brera Tarihi Mahzen)", "Via San Marco 2, Milan", "[€] (€10–€15)", "Eski bir manastır mahzeninde kadeh şarap ve peynir-şarküteri aperitivo.", "N'Ombra de Vin"),
+        o("Fioraio Bianchi Caffè", "Via Montebello 7, Milan", "[m/h €] (€14–€18)", "Çiçekçi dükkanı içinde romantik ve çok yerel akşamüstü aperitivo."),
+        o("Cantine Isola (Chinatown / Sempione Yakını)", "Via Paolo Sarpi 30, Milan", "[€] (€8–€14)", "1896'dan beri açık tarihi şarap dükkanı; otele 12 dk yürüme mesafesinde.", "Cantine Isola")
+      ]},
+      { title: "🍽️ Akşam Yemeği Seçenekleri (Otel Yakını & Sarpi)", items: [
+        o("Matilde Osteria", "Via Agostino Bertani 16, Milan", "[€] (€25–€35)", "Enterprise Hotel'e yürüme mesafesinde odun ızgarası etler ve ev yapımı makarnalar."),
+        o("Caminetti del Sempione", "Via Giulio Cesare Procaccini 60, Milan", "[m/h €] (€35–€50)", "Otele 8 dk yürüme mesafesinde tarihi Milano mutfağı."),
+        o("Pizzium - Via Procaccini", "Via Giulio Cesare Procaccini 30, Milan", "[€] (€15–€22)", "Otele 9 dk yürüme mesafesinde bölgesel İtalyan malzemeli Napoliten pizza.", "Pizzium")
+      ]}
+    ]
+  },
+  {
+    sub: "4 Ocak Pazartesi • Sabah Kahvaltısı & Malpensa Dönüşü",
+    groups: [
+      { title: "☕ Kahvaltı & Sabah Atıştırmalıkları", items: [
+        o("PASTRYLAB", "Via Luigi Canonica 59, Milan", "[€] (€3–€6)", "Otele 12 dk yürüme mesafesinde €1.10 espresso ve taze kremalı cannoncini."),
+        o("Al Politico", "Piazza Castello 5, Milan", "[€] (€8.50–€10)", "Castello Sforzesco önünde 1991'den beri 80 çeşit taze sıcak panini yapan yerel büfe."),
+        o("Caffè San Marco", "Corso Sempione 81, Milan", "[€] (€4–€7)", "Otele 3 dk mesafede son İtalyan kahvesi.")
+      ]}
+    ]
+  }
+];
+
+const LS_KEY = "milano2027_v4";
+const MAPS = "https://www.google.com/maps";
+const $ = id => document.getElementById(id);
+const clone = x => JSON.parse(JSON.stringify(x));
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICONS = {
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  phone: '<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  siren: '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14"/><path d="M12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7M2 12h1M21 12h1"/>',
+  car: '<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  food: '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4"/><path d="M17 21V3c-2 1-3 4-3 7h3"/>',
+  route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4V3z"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  bed: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+document.querySelectorAll("[data-i]").forEach(el => { el.outerHTML = ic(el.dataset.i); });
+
+let data, activeDay = 0, activeMod = 0, editMode = false, view = "Plan";
+
+function validDay(d) { return d && Array.isArray(d.modules) && d.modules.length && d.modules.every(m => m && Array.isArray(m.stops)); }
+function loadLocal() {
+  try { const raw = JSON.parse(localStorage.getItem(LS_KEY)); if (Array.isArray(raw) && raw.length === DEFAULT_DATA.length && raw.every(validDay)) return raw; } catch (e) {}
+  return clone(DEFAULT_DATA);
+}
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) {} }
+
+function ask(text, withCancel) {
+  return new Promise(res => {
+    $("dlgText").textContent = text;
+    $("dlgCancel").hidden = !withCancel;
+    $("dlgWrap").hidden = false;
+    const done = v => { $("dlgWrap").hidden = true; $("dlgOk").onclick = $("dlgCancel").onclick = null; res(v); };
+    $("dlgOk").onclick = () => done(true);
+    $("dlgCancel").onclick = () => done(false);
+  });
+}
+
+// ---- helpers ----
+const menuUrl = q => "https://www.google.com/search?q=" + encodeURIComponent(q + " menu");
+const FOOD_RE = /yemek|yemeğ|kahve|atıştırmalık|pastane|lokanta|politico/i;
+const pinUrl = q => MAPS + "/search/?api=1&query=" + encodeURIComponent(q);
+function routeUrl() {
+  const stops = data[activeDay].modules[activeMod].stops;
+  if (!stops.length) return MAPS;
+  const qs = stops.map(s => s.query || s.title);
+  const last = qs.pop();
+  return MAPS + "/dir/?api=1&origin=" + encodeURIComponent("Enterprise Hotel, Corso Sempione 91, Milan") +
+    "&destination=" + encodeURIComponent(last) + (qs.length ? "&waypoints=" + qs.map(encodeURIComponent).join("|") : "") + "&travelmode=transit";
+}
+function dayParts(i) {
+  const sub = (DAY_INFO[i] && DAY_INFO[i].sub) || data[i].day;
+  const m = sub.match(/^(\d+)\s+Ocak\s+(\S+)\s*•\s*(.*)$/);
+  return m ? { num: m[1], wd: m[2], theme: m[3] } : { num: String(i + 1), wd: "", theme: sub };
+}
+
+// ---- header ----
+function renderHeader() {
+  const p = dayParts(activeDay);
+  $("title").innerHTML = `${esc(p.num)} Ocak<small>${esc(p.wd)}</small>`;
+  $("days").innerHTML = data.map((_, i) => { const q = dayParts(i); return `<button type="button" class="day ${i === activeDay ? "on" : ""}" data-day="${i}"><b>${esc(q.num)}</b><span>${esc(q.wd.slice(0, 3))}</span></button>`; }).join("");
+  $("editBtn").innerHTML = ic(editMode ? "check" : "edit");
+  $("editBtn").classList.toggle("on", editMode);
+  $("editBtn").hidden = view !== "Plan";
+}
+
+// stops the user added (flag, or not in the original plan for that day/route)
+function isAdded(s) {
+  if (s.added) return true;
+  const mod = (DEFAULT_DATA[activeDay] && DEFAULT_DATA[activeDay].modules[activeMod]) || { stops: [] };
+  return !mod.stops.some(d => d.title === s.title);
+}
+// ---- plan ----
+function renderPlan() {
+  const d = data[activeDay], info = DAY_INFO[activeDay] || {}, p = dayParts(activeDay);
+  const mods = d.modules, stops = mods[activeMod].stops;
+  const notes = [d.note, info.note2].filter(Boolean).map(n => `<div class="info">${ic("info")}<span>${esc(n.replace(/^[^\p{L}\d]+/u, ""))}</span></div>`).join("");
+  $("vPlan").innerHTML = `
+    <p class="lead">${esc(p.theme)}</p>
+    ${activeDay === 0 ? `<details class="info"><summary>${ic("bed")}Otel & ulaşım<span class="chev">${ic("chev")}</span></summary>
+      <p><b>Enterprise Hotel</b>, Corso Sempione 91<br>1 No'lu Tramvay: Arco della Pace, Castello, Brera, Duomo<br>14 No'lu Tramvay: Duomo, Navigli<br>6 dk yürüme: Domodossola İstasyonu (M5 Metro & Como Treni)</p></details>` : ""}
+    ${notes}
+    ${mods.length > 1 ? `<div class="seg">${mods.map((m, i) => `<button type="button" class="${i === activeMod ? "on" : ""}" data-mod="${i}">${esc(m.name)}</button>`).join("")}</div>` : `<p class="lead" style="margin:16px 0 0;color:var(--text);font-weight:600">${esc(mods[0].name)}</p>`}
+    <a class="route" target="_blank" rel="noopener" href="${esc(routeUrl())}">${ic("route")}Günün rotasını haritada aç</a>
+    <ol class="tl">${stops.map((s, i) => `
+      <li class="st ${s.done ? "done" : ""} ${isAdded(s) ? "added" : ""}">
+        <div class="tm">${esc(s.time)}</div>
+        <button type="button" class="dot" data-chk="${i}" aria-label="Tamamlandı">${ic("check")}</button>
+        <div class="body">
+          ${isAdded(s) ? `<span class="added-tag">Eklendi</span>` : ""}<div class="row"><h3>${esc(s.title)}</h3>
+            ${editMode ? `<button type="button" class="del" data-del="${i}" aria-label="Sil">${ic("x")}</button>` : `<a class="map-btn" target="_blank" rel="noopener" href="${esc(pinUrl(s.query || s.title))}" aria-label="Haritada aç">${ic("pin")}</a>`}
+          </div>
+          ${s.desc ? `<p class="desc">${esc(s.desc)}</p>` : ""}
+          ${s.badge ? `<div class="meta">${esc(s.badge)}</div>` : ""}
+          ${FOOD_RE.test(s.title) ? `<a class="menu-link" target="_blank" rel="noopener" href="${esc(menuUrl(s.title.replace(/^[^:]*:\s*/, "") + ", " + (s.query || "")))}">${ic("food")}Menü & yorumlar</a>` : ""}
+        </div>
+      </li>`).join("")}
+    </ol>
+    ${editMode ? `<form class="add" id="addForm">
+      <h4>Bu güne yeni yer ekle</h4><p class="hint">Silmek için durakların yanındaki ✕ işaretine dokunun. Bitince sağ üstteki ✓ ile kapatın.</p>
+      <input id="newTime" placeholder="Saat (örn. 14:30)" />
+      <input id="newTitle" placeholder="Yer adı" />
+      <input id="newMapQuery" placeholder="Adres veya harita arama adı" />
+      <input id="newBadge" placeholder="Ulaşım / fiyat notu" />
+      <textarea id="newDesc" rows="2" placeholder="Kısa not"></textarea>
+      <button class="btn" type="submit">Ekle</button>
+    </form>
+    <button id="resetBtn" class="link" type="button">Varsayılan plana geri dön</button>`
+    : `<button id="addBtn" class="add-btn" type="button">${ic("edit")}Yer ekle / sil</button>`}
+    ${(() => { const h = foodHtml(); return h ? `<div class="plan-food"><h2 class="sec">Bu günün yemek & aperitivo seçenekleri</h2>${h}</div>` : ""; })()}`;
+}
+
+// ---- food ----
+function foodHtml() {
+  const info = DAY_INFO[activeDay] || { groups: [] };
+  let groups = info.groups || [];
+  if (info.lunchByTrip) {
+    const m = data[activeDay].modules[activeMod];
+    const key = Object.keys(info.lunchByTrip).find(k => m && new RegExp("\\b" + k + ":").test(m.name));
+    if (key) groups = [info.lunchByTrip[key], ...groups];
+  }
+  const clean = t => t.replace(/^[^\p{L}]+/u, "");
+  return groups.length ? groups.map(g => `
+    <div class="grp"><h2>${esc(clean(g.title))}</h2>
+      <div class="rail">${g.items.map(it => `
+        <div class="fc"><h3>${esc(it.n)}</h3>
+          <span class="tier ${it.t.startsWith("[m/h") ? "hi" : ""}">${esc(it.t)}</span>
+          <p>${esc(it.w)}</p>
+          <div class="fc-btns">
+            <a target="_blank" rel="noopener" href="${esc(pinUrl(it.q))}">${ic("pin")}Harita</a>
+            <a target="_blank" rel="noopener" href="${esc(menuUrl(it.q))}">${ic("food")}Menü & yorumlar</a>
+          </div>
+        </div>`).join("")}
+      </div>
+    </div>`).join("") : "";
+}
+function renderFood() {
+  const p = dayParts(activeDay), h = foodHtml();
+  $("vFood").innerHTML = `<p class="lead">${esc(p.num)} Ocak ${esc(p.wd)} · yemek ve aperitivo seçenekleri</p>` +
+    (h || `<p class="empty">Bu gün için yemek listesi yok.</p>`);
+}
+
+function render() {
+  if (activeDay >= data.length) activeDay = 0;
+  if (activeMod >= data[activeDay].modules.length) activeMod = 0;
+  renderHeader();
+  renderPlan();
+  renderFood();
+}
+
+function show(v) {
+  view = v;
+  ["Plan", "Food", "List", "Sos"].forEach(k => { $("v" + k).hidden = k !== v; });
+  document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("days").hidden = v === "Sos" || v === "List";
+  $("title").hidden = v === "Sos" || v === "List";
+  if (v !== "Plan" && editMode) editMode = false;
+  renderHeader();
+  if (v === "Plan") renderPlan();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ---- actions ----
+function toggleDone(i) { const s = data[activeDay].modules[activeMod].stops[i]; s.done = !s.done; save(); renderPlan(); }
+async function deleteStop(i) {
+  const stops = data[activeDay].modules[activeMod].stops;
+  if (stops.length <= 1) { await ask("En az 1 durak kalmalıdır.", false); return; }
+  if (!(await ask(`"${stops[i].title}" silinsin mi?`, true))) return;
+  stops.splice(i, 1); save(); renderPlan();
+}
+async function addStop(ev) {
+  ev.preventDefault();
+  const title = $("newTitle").value.trim();
+  if (!title) { await ask("Lütfen en azından yer adını yazın.", false); return; }
+  data[activeDay].modules[activeMod].stops.push({
+    time: $("newTime").value.trim() || "--:--", title,
+    query: $("newMapQuery").value.trim() || title,
+    badge: $("newBadge").value.trim(), desc: $("newDesc").value.trim(), done: false, added: true
+  });
+  save(); renderPlan();
+}
+async function resetData() {
+  if (!(await ask("Tüm işaretler ve eklediğiniz/sildiğiniz duraklar silinip varsayılan plana dönülecek. Emin misiniz?", true))) return;
+  data = clone(DEFAULT_DATA);
+  try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  activeMod = 0; render();
+}
+
+// ---- events ----
+$("days").addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (!b) return; activeDay = +b.dataset.day; activeMod = 0; render(); });
+$("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) show(b.dataset.v); });
+$("editBtn").addEventListener("click", () => { editMode = !editMode; renderHeader(); renderPlan(); });
+$("vPlan").addEventListener("click", e => {
+  const m = e.target.closest("[data-mod]"); if (m) { activeMod = +m.dataset.mod; renderPlan(); renderFood(); return; }
+  const c = e.target.closest("[data-chk]"); if (c) { toggleDone(+c.dataset.chk); return; }
+  const d = e.target.closest("[data-del]"); if (d) { deleteStop(+d.dataset.del); return; }
+  if (e.target.id === "resetBtn") resetData();
+  if (e.target.closest("#addBtn")) { editMode = true; renderHeader(); renderPlan(); const f = $("addForm"); if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); } }
+});
+$("vPlan").addEventListener("submit", e => { if (e.target.id === "addForm") addStop(e); });
+window.addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 4), { passive: true });
+
+data = loadLocal();
+render();
+
+// ===== Listem: saved places + day suggestion =====
+const LIST_KEY = "milano2027_list";
+const TYPE_LABEL = { ogle: "Öğle", aksam: "Akşam", aperitivo: "Aperitivo", gezi: "Gezilecek yer" };
+const TYPE_TIME = { ogle: "13:00", aksam: "19:30", aperitivo: "18:00", gezi: "--:--" };
+// Rough centre points of each day's route (well-known landmarks), used only to rank days by distance.
+const P = {
+  hotel: [45.4815, 9.1640], citylife: [45.4780, 9.1560], arco: [45.4756, 9.1724], procaccini: [45.4840, 9.1630],
+  duomo: [45.4641, 9.1919], bergamini: [45.4595, 9.1945], brera: [45.4719, 9.1880], cordusio: [45.4655, 9.1863],
+  vittorio: [45.4655, 9.1945], navigli: [45.4520, 9.1730], magolfa: [45.4510, 9.1740], castello: [45.4705, 9.1793],
+  cadorna: [45.4680, 9.1760], sarpi: [45.4800, 9.1770],
+  lugano: [46.0037, 8.9511], bellinzona: [46.1946, 9.0244], como: [45.8081, 9.0852], stresa: [45.8840, 8.5320], torino: [45.0703, 7.6869]
+};
+const D3_CITY = { A: "lugano", B: "bellinzona", C: "como", D: "stresa", E: "torino" };
+const D3_TRIP = { A: "Lugano", B: "Bellinzona", C: "Como", D: "Stresa", E: "Torino" };
+// options: which day/route a place type can go to, and the points near it
+function dayOptions(type) {
+  const opts = [];
+  const milano1 = ["hotel", "citylife", "arco", "procaccini", "duomo", "bergamini"];
+  const milano2 = ["brera", "cordusio", "vittorio", "navigli", "magolfa"];
+  const evening3 = ["sarpi", "hotel", "brera", "arco"];
+  opts.push({ day: 0, mod: 0, pts: milano1, label: "" });
+  opts.push({ day: 1, mod: 0, pts: milano2, label: "" });
+  data[2].modules.forEach((m, i) => {
+    const k = (m.name.match(/\b([A-E]):/) || [])[1];
+    if (!k) return;
+    if (type === "ogle" || type === "gezi") opts.push({ day: 2, mod: i, pts: [D3_CITY[k]], label: D3_TRIP[k] + " gezisi" });
+  });
+  if (type === "aksam" || type === "aperitivo") opts.push({ day: 2, mod: -1, pts: evening3, label: "akşam Milano'da" });
+  if (type === "gezi") opts.push({ day: 3, mod: 0, pts: ["hotel", "castello", "cadorna"], label: "" });
+  return opts;
+}
+const rad = x => x * Math.PI / 180;
+function km(a, b) {
+  const dLa = rad(b[0] - a[0]), dLo = rad(b[1] - a[1]);
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLo / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+const fmtDist = d => d < 1 ? Math.round(d * 1000 / 50) * 50 + " m" : (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km";
+
+let list = [];
+try { list = JSON.parse(localStorage.getItem(LIST_KEY)) || []; } catch (e) { list = []; }
+const saveList = () => { try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {} };
+let pickType = "ogle";
+const openSugg = {};
+
+async function geocode(item) {
+  const q = item.addr ? item.name + ", " + item.addr : item.name + ", Milano";
+  const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=tr&q=" + encodeURIComponent(q);
+  const res = await fetch(url, { headers: { "Accept": "application/json" } });
+  const j = await res.json();
+  if (!j.length && item.addr) {
+    const r2 = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(item.addr));
+    const j2 = await r2.json(); if (j2.length) return [+j2[0].lat, +j2[0].lon];
+  }
+  return j.length ? [+j[0].lat, +j[0].lon] : null;
+}
+
+function suggestions(item) {
+  return dayOptions(item.type).map(o => {
+    const dist = Math.min(...o.pts.map(k => km(item.pos, P[k])));
+    const p = dayParts(o.day);
+    return { ...o, dist, title: `${p.num} Ocak ${p.wd}` + (o.label ? " · " + o.label : "") };
+  }).sort((a, b) => a.dist - b.dist).slice(0, 3);
+}
+
+function renderList() {
+  $("listItems").innerHTML = list.length ? list.map(it => {
+    const sug = openSugg[it.id];
+    return `<div class="li">
+      <div class="li-top"><span class="chip">${esc(TYPE_LABEL[it.type])}</span>
+        <button type="button" class="li-x" data-ldel="${it.id}" aria-label="Sil">${ic("x")}</button></div>
+      <h3>${esc(it.name)}</h3>
+      <p class="sub">${esc([it.addr, it.note].filter(Boolean).join(" · ") || " ")}</p>
+      <div class="li-btns">
+        <a target="_blank" rel="noopener" href="${esc(it.link || pinUrl(it.name + (it.addr ? ", " + it.addr : ", Milano")))}">${ic("pin")}Google'da aç</a>
+        <button type="button" data-lsug="${it.id}">${ic("spark")}Gün öner</button>
+      </div>
+      ${it.addedTo ? `<p class="done-tag">✓ ${esc(it.addedTo)} planına eklendi</p>` : ""}
+      ${sug ? `<div class="sugg">${sug.msg ? `<p>${esc(sug.msg)}</p>` : `<p>En yakın günler:</p>` + sug.items.map((g, i) => `
+        <div class="sg"><div>${esc(g.title)}<small>Güzergâha yaklaşık ${esc(fmtDist(g.dist))}</small></div>
+        <button type="button" data-ladd="${it.id}" data-i2="${i}">Bu güne ekle</button></div>`).join("")}</div>` : ""}
+    </div>`;
+  }).join("") : `<p class="empty">Henüz kayıtlı yer yok.</p>`;
+}
+
+async function suggest(id) {
+  const it = list.find(x => x.id === id); if (!it) return;
+  if (!it.pos) {
+    openSugg[id] = { msg: "Yer haritada aranıyor…" }; renderList();
+    try { it.pos = await geocode(it); } catch (e) { it.pos = null; }
+    if (!it.pos) { openSugg[id] = { msg: "Bu yeri haritada bulamadım. Adres ekleyip tekrar deneyin ya da Plan sekmesinden elle ekleyin." }; renderList(); return; }
+    saveList();
+  }
+  openSugg[id] = { items: suggestions(it) }; renderList();
+}
+
+function addToDay(id, i) {
+  const it = list.find(x => x.id === id), g = openSugg[id] && openSugg[id].items[i];
+  if (!it || !g) return;
+  const mod = g.mod >= 0 ? g.mod : activeDayModFor(g.day);
+  const stops = data[g.day].modules[mod].stops;
+  const stop = { time: TYPE_TIME[it.type], title: TYPE_LABEL[it.type] + ": " + it.name, query: it.name + (it.addr ? ", " + it.addr : ", Milano"),
+    badge: "", desc: it.note || "", done: false, added: true };
+  const at = stops.findIndex(s => /^\d/.test(s.time) && /^\d/.test(stop.time) && s.time > stop.time);
+  at < 0 ? stops.push(stop) : stops.splice(at, 0, stop);
+  save();
+  it.addedTo = g.title; saveList(); delete openSugg[id]; renderList();
+  if (activeDay === g.day) renderPlan();
+}
+// day 3 evening: put it into whichever trip is selected on the Plan tab for that day
+const activeDayModFor = day => (day === activeDay ? activeMod : 0);
+
+$("listAddBtn").addEventListener("click", () => { $("listForm").hidden = false; $("listAddBtn").hidden = true; $("lName").focus(); });
+$("listCancel").addEventListener("click", () => { $("listForm").hidden = true; $("listAddBtn").hidden = false; });
+$("typePick").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; pickType = b.dataset.type;
+  document.querySelectorAll("#typePick button").forEach(x => x.classList.toggle("on", x === b)); });
+$("listForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("lName").value.trim();
+  if (!name) { await ask("Lütfen yer adını yazın.", false); return; }
+  const it = { id: Date.now().toString(36), type: pickType, name, addr: $("lAddr").value.trim(), note: $("lNote").value.trim() };
+  if (linkInfo.link) it.link = linkInfo.link;
+  if (linkInfo.pos) it.pos = linkInfo.pos;
+  list.unshift(it);
+  saveList(); ["lLink", "lName", "lAddr", "lNote"].forEach(k => $(k).value = "");
+  linkInfo = {}; $("lLinkMsg").hidden = true;
+  $("listForm").hidden = true; $("listAddBtn").hidden = false; renderList();
+});
+$("listItems").addEventListener("click", async e => {
+  const s = e.target.closest("[data-lsug]"); if (s) { suggest(s.dataset.lsug); return; }
+  const a = e.target.closest("[data-ladd]"); if (a) { addToDay(a.dataset.ladd, +a.dataset.i2); return; }
+  const d = e.target.closest("[data-ldel]");
+  if (d) { const it = list.find(x => x.id === d.dataset.ldel); if (it && await ask(`"${it.name}" listeden silinsin mi?`, true)) { list = list.filter(x => x !== it); saveList(); renderList(); } }
+});
+renderList();
+
+// ---- paste a Google Maps link: read the name and spot from it ----
+let linkInfo = {};
+function readLink(text) {
+  const info = {};
+  const m = text.match(/https?:\/\/[^\s"'<>]+/i);
+  if (!m) return info;
+  let url;
+  try { url = new URL(m[0]); } catch (e) { return info; }
+  const host = url.hostname.replace(/^www\./, "");
+  const google = /(^|\.)google\.[a-z.]+$/.test(host) || host === "maps.app.goo.gl" || host === "goo.gl";
+  if (!google || url.protocol !== "https:") return info;
+  info.link = url.href;
+  // text pasted around the link (Android sometimes copies the name and address too)
+  const lines = text.replace(m[0], "\n").split(/\n/).map(l => l.trim()).filter(Boolean);
+  if (lines[0]) info.name = lines[0];
+  if (lines[1]) info.addr = lines[1];
+  // long links: /maps/place/<name>/@lat,lon ... !3d<lat>!4d<lon>
+  const pm = url.pathname.match(/\/maps\/place\/([^/]+)/);
+  if (pm && !info.name) {
+    let seg = pm[1].replace(/\+/g, " ");
+    try { seg = decodeURIComponent(seg); } catch (e) {}
+    const parts = seg.split(",").map(x => x.trim());
+    info.name = parts[0];
+    if (!info.addr && parts.length > 1) info.addr = parts.slice(1).join(", ");
+  }
+  const full = url.href;
+  const d = full.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || full.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  const q = url.searchParams.get("query") || url.searchParams.get("q") || "";
+  const qc = q.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);
+  if (d) info.pos = [+d[1], +d[2]];
+  else if (qc) info.pos = [+qc[1], +qc[2]];
+  else if (q && !info.name) info.name = q;
+  return info;
+}
+$("lLink").addEventListener("input", () => {
+  const t = $("lLink").value.trim(), msg = $("lLinkMsg");
+  linkInfo = t ? readLink(t) : {};
+  if (!t) { msg.hidden = true; return; }
+  if (!linkInfo.link) { msg.textContent = "Bu bir Google Maps linki gibi görünmüyor."; msg.className = "link-msg warn"; msg.hidden = false; return; }
+  if (linkInfo.name && !$("lName").value.trim()) $("lName").value = linkInfo.name;
+  if (linkInfo.addr && !$("lAddr").value.trim()) $("lAddr").value = linkInfo.addr;
+  const got = [];
+  if (linkInfo.name) got.push("ad");
+  if (linkInfo.pos) got.push("konum");
+  msg.textContent = got.length ? "✓ Linkten " + got.join(" ve ") + " alındı." + (linkInfo.name ? "" : " Yer adını yazın.")
+    : "✓ Link kaydedilecek. Yer adını aşağıya yazın.";
+  msg.className = "link-msg"; msg.hidden = false;
+});
+
+// ---- Android: keep the trip page reachable with Back ----
+// Map links open in the Google Maps app (Back returns here); other outside links open in this same tab.
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+function isMapUrl(u) {
+  const h = u.hostname.replace(/^www\./, "");
+  return h === "maps.app.goo.gl" || h === "goo.gl" || h === "maps.google.com" ||
+    (/^google\.[a-z.]+$/.test(h) && u.pathname.startsWith("/maps"));
+}
+document.addEventListener("click", e => {
+  if (!IS_ANDROID || e.defaultPrevented) return;
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  let u;
+  try { u = new URL(a.href); } catch (err) { return; }
+  if (u.protocol !== "https:" || u.origin === location.origin) return;
+  e.preventDefault();
+  if (isMapUrl(u)) {
+    location.href = "intent://" + u.host + u.pathname + u.search + u.hash.replace(/#/g, "%23") +
+      "#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=" + encodeURIComponent(u.href) + ";end";
+  } else {
+    location.href = u.href;
+  }
+}, true);
+
+// ---- emergency (number stays on this phone only) ----
+const NUM_KEY = "milano2027_sos_num", HIDE_KEY = "milano2027_sos_hide";
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const digits = n => String(n || "").replace(/[^\d]/g, "");
+function renderSos() {
+  const num = lsGet(NUM_KEY), hide = lsGet(HIDE_KEY) === "1";
+  $("sosMain").hidden = !num;
+  $("sosSetup").hidden = !!num || hide;
+  $("sosHidden").hidden = !(hide && !num);
+  if (num) $("sosCall").href = "tel:+" + digits(num);
+}
+$("sosSetup").addEventListener("submit", e => {
+  e.preventDefault();
+  const raw = $("sosNum").value.trim();
+  let d = digits(raw);
+  if (raw.startsWith("00")) d = d.replace(/^00/, "");
+  else if (raw.startsWith("0")) d = "90" + d.replace(/^0/, "");
+  if (d.length < 10) { ask("Lütfen numarayı ülke koduyla yazın, örn: +90 5xx xxx xx xx", false); return; }
+  lsSet(NUM_KEY, "+" + d); lsSet(HIDE_KEY, null); $("sosNum").value = ""; renderSos();
+});
+$("sosSkip").addEventListener("click", () => { lsSet(HIDE_KEY, "1"); renderSos(); });
+$("sosShow").addEventListener("click", () => { lsSet(HIDE_KEY, null); renderSos(); });
+$("sosChange").addEventListener("click", async () => { if (await ask("Kayıtlı acil durum numarası silinip yenisi istensin mi?", true)) { lsSet(NUM_KEY, null); renderSos(); } });
+const sendWhatsApp = text => { location.href = "https://wa.me/" + digits(lsGet(NUM_KEY)) + "?text=" + encodeURIComponent(text); };
+$("sosLoc").addEventListener("click", () => {
+  const msg = $("sosMsg");
+  if (!navigator.geolocation) { sendWhatsApp("Konumumu bulamadım, lütfen beni ara."); return; }
+  msg.textContent = "Konum bulunuyor, lütfen bekleyin…";
+  $("sosLoc").disabled = true;
+  navigator.geolocation.getCurrentPosition(p => {
+    $("sosLoc").disabled = false;
+    const { latitude: la, longitude: lo, accuracy: acc } = p.coords;
+    msg.textContent = "Konum bulundu. WhatsApp açılınca Gönder'e basın.";
+    sendWhatsApp("📍 Buradayım: https://maps.google.com/?q=" + la.toFixed(6) + "," + lo.toFixed(6) + " (yaklaşık " + Math.round(acc) + " m)");
+  }, () => {
+    $("sosLoc").disabled = false;
+    msg.textContent = "Konum alınamadı. Mesaj yine de gönderiliyor.";
+    sendWhatsApp("Konumumu bulamadım, lütfen beni ara.");
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+});
+$("sosHotel").addEventListener("click", () => { $("hotelCard").hidden = false; });
+$("hotelClose").addEventListener("click", () => { $("hotelCard").hidden = true; });
+renderSos();
+
+if ("serviceWorker" in navigator) window.addEventListener("load", () => {
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+  // when a newer version takes over, reload once so the new design shows
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
+});
+</script>
+</body>
+</html>
